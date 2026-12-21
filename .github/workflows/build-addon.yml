@@ -1,4 +1,4 @@
-name: Build and validate ZERIX Client V3
+name: Build ZERIX Client Resource Pack
 
 on:
   workflow_dispatch:
@@ -6,8 +6,6 @@ on:
     branches: [main]
     paths:
       - "ResourcePack/**"
-      - "BehaviorPack/**"
-      - "docs/**"
       - "README.md"
       - ".github/workflows/build-addon.yml"
 
@@ -18,65 +16,64 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Render ZERIX SVG assets to PNG textures
+      - name: Render SVG assets to PNG textures
         run: |
           python -m pip install --quiet cairosvg
           python - <<'PY'
           import pathlib, cairosvg
-          root = pathlib.Path('ResourcePack/textures/ui/zerix')
-          for source in root.glob('*.svg'):
-              target = source.with_suffix('.png')
-              width = 1280 if source.stem == 'menu_background' else (900 if source.stem == 'zerix_logo' else 128)
-              height = 720 if source.stem == 'menu_background' else (260 if source.stem == 'zerix_logo' else 128)
+          root = pathlib.Path("ResourcePack/textures/ui/zerix")
+          for source in root.glob("*.svg"):
+              target = source.with_suffix(".png")
+              width = 1280 if source.stem == "menu_background" else (900 if source.stem == "zerix_logo" else 128)
+              height = 720 if source.stem == "menu_background" else (260 if source.stem == "zerix_logo" else 128)
               cairosvg.svg2png(url=str(source), write_to=str(target), output_width=width, output_height=height)
-              print(f'Rendered {target}')
+              print(f"Rendered {target}")
           PY
 
-      - name: Validate manifests, JSON, and script syntax
+      - name: Validate Resource Pack
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, pathlib
-          rp = pathlib.Path("ResourcePack")
-          bp = pathlib.Path("BehaviorPack")
-          rm = json.loads((rp / "manifest.json").read_text())
-          bm = json.loads((bp / "manifest.json").read_text())
-          assert len(rm["modules"]) == 1 and rm["modules"][0]["type"] == "resources"
-          assert any(m["type"] == "script" for m in bm["modules"])
-          assert any(d.get("uuid") == rm["header"]["uuid"] for d in bm["dependencies"])
-          for root in (rp, bp):
-              for path in root.rglob("*.json"):
-                  json.loads(path.read_text())
-          defs = json.loads((rp / "ui/_ui_defs.json").read_text())
-          for ui in defs["ui_defs"]:
-              assert (rp / ui).is_file(), f"Missing UI file: {ui}"
-          pause = json.loads((rp / "ui/pause_screen.json").read_text())
-          assert "pause_screen_content" in pause
-          mods = pause["pause_screen_content"].get("modifications", [])
-          assert any(m.get("array_name") == "controls" and m.get("operation") == "insert_back"
-                     and "zerix_options_entry@zerix.pause_entry" in m.get("value", {}) for m in mods)
-          script = (bp / "scripts/main.js").read_text()
-          assert '!zerix' in script and 'showSettings' in script and 'showHudEditor' in script
-          print("Resource pack, behavior pack, manifests, UI references, and script contents validated.")
-          PY
-          node --check BehaviorPack/scripts/main.js
+          import json
+          from pathlib import Path
 
-      - name: Package Resource Pack and Behavior Pack
+          root = Path("ResourcePack")
+          manifest = json.loads((root / "manifest.json").read_text())
+          assert manifest["format_version"] == 2
+          assert len(manifest["modules"]) == 1
+          assert manifest["modules"][0]["type"] == "resources"
+
+          for path in root.rglob("*.json"):
+              json.loads(path.read_text())
+
+          defs = json.loads((root / "ui/_ui_defs.json").read_text())
+          for ui in defs["ui_defs"]:
+              assert (root / ui).is_file(), f"Missing UI file: {ui}"
+
+          pause = json.loads((root / "ui/pause_screen.json").read_text())
+          assert "pause_screen_content" in pause
+          modifications = pause["pause_screen_content"].get("modifications", [])
+          assert any(
+              item.get("array_name") == "controls"
+              and item.get("operation") == "insert_back"
+              and "zerix_options_entry@zerix.pause_entry" in item.get("value", {})
+              for item in modifications
+          )
+          assert (root / "ui/zerix_menu.json").is_file()
+          print("Resource Pack manifest, JSON, UI definitions, and pause-menu injection validated.")
+          PY
+
+      - name: Package Resource Pack
         run: |
           set -euo pipefail
           mkdir -p dist
-          (cd ResourcePack && zip -qr ../dist/ZERIX-CLIENT-RESOURCE.mcpack .)
-          (cd BehaviorPack && zip -qr ../dist/ZERIX-CLIENT-BEHAVIOR.mcpack .)
-          mkdir -p dist/addon
-          cp dist/ZERIX-CLIENT-RESOURCE.mcpack dist/addon/
-          cp dist/ZERIX-CLIENT-BEHAVIOR.mcpack dist/addon/
-          (cd dist/addon && zip -qr ../ZERIX-CLIENT-V3.mcaddon .)
-          unzip -t dist/ZERIX-CLIENT-V3.mcaddon
-          ls -lh dist/ZERIX-CLIENT-V3.mcaddon
+          (cd ResourcePack && zip -qr ../dist/ZERIX-CLIENT.mcpack .)
+          unzip -t dist/ZERIX-CLIENT.mcpack
+          ls -lh dist/ZERIX-CLIENT.mcpack
 
-      - name: Upload ZERIX V3 artifact
+      - name: Upload ZERIX Resource Pack
         uses: actions/upload-artifact@v4
         with:
-          name: ZERIX-CLIENT-V3-MCADDON
-          path: dist/ZERIX-CLIENT-V3.mcaddon
+          name: ZERIX-CLIENT-MCPACK
+          path: dist/ZERIX-CLIENT.mcpack
           if-no-files-found: error
