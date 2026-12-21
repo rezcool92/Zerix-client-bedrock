@@ -1,0 +1,36 @@
+name: Build ZERIX Bedrock Add-on
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "BehaviorPack/**"
+      - "ResourcePack/**"
+      - ".github/workflows/build-addon.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate pack manifests
+        run: |
+          python -m json.tool BehaviorPack/manifest.json > /dev/null
+          python -m json.tool ResourcePack/manifest.json > /dev/null
+          test -f BehaviorPack/scripts/main.js
+
+      - name: Package mcaddon
+        run: |
+          mkdir -p dist
+          cd "$GITHUB_WORKSPACE"
+          zip -r dist/ZERIX-CLIENT-BEDROCK.mcaddon BehaviorPack ResourcePack
+
+      - name: Upload add-on artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZERIX-CLIENT-BEDROCK
+          path: dist/ZERIX-CLIENT-BEDROCK.mcaddon
+          if-no-files-found: error
