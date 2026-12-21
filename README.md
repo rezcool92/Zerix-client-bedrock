@@ -1,29 +1,31 @@
-# ZERIX CLIENT V3 — Bedrock
+# ZERIX CLIENT — Bedrock Resource Pack
 
-ZERIX V3 expands the V2 Resource Pack into a paired **Resource Pack + Behavior Pack** project.
+ZERIX CLIENT is distributed as **one Minecraft Bedrock Resource Pack** (`.mcpack`).
 
-## V3 additions
+## Included
 
-- A Script API menu opened by sending `!zerix` in chat.
-- Visible SETTINGS form with persistent per-player controls for the ZERIX badge, coordinates, dimension label, and accent color.
-- EDIT HUD form with persistent visibility controls and compact/detailed text arrangement.
-- An actionbar HUD that reads the player's actual coordinates and dimension.
-- The existing V2 pause-menu Resource Pack interface is retained.
+- ZERIX OPTIONS entry in the pause screen.
+- Red/black ZERIX menu with SETTINGS and EDIT HUD pages.
+- HUD preview switches for CPS, FPS, Keystrokes, and Ping.
+- ZERIX badge preview and the existing custom UI textures.
 
-## Important implementation limits
+## Important limits
 
-- The current HUD is rendered through Bedrock's actionbar API; it is not a free-floating overlay.
-- EDIT HUD currently changes visible elements and text arrangement. It does **not** claim free drag-and-drop positioning.
-- Script API forms are dialog-based and do not expose arbitrary touch-drag coordinates for custom JSON UI elements.
-- FPS, CPS, and network ping are not fabricated or displayed as live values.
-- GitHub Actions validates JSON and JavaScript syntax and packages the add-on. It cannot launch Minecraft, so an in-game test is still required.
+This project is a Resource Pack only. Bedrock Resource Packs can replace supported UI layouts and textures, but they cannot run custom game logic or read live input/network/performance data.
+
+Therefore:
+- CPS, FPS, and Ping currently remain preview placeholders, not live measurements.
+- The Keystrokes display is a visual preview, not a live keyboard-state reader.
+- Free drag-and-drop positioning with saved coordinates is not available to a Resource Pack alone.
+- A Resource Pack cannot change global graphics settings such as brightness or enable true motion blur. Those controls are not presented as working features.
 
 ## Install
 
-1. Download the `.mcaddon` artifact from the GitHub Actions run.
-2. Open it with Minecraft to import both packs.
-3. In world settings, activate **ZERIX CLIENT V3 - Behavior** and **ZERIX CLIENT V2** (Resource Pack).
-4. If the world requests it, enable the scripting/cheat settings required by the target Minecraft build.
-5. Enter the world and send `!zerix` in chat to open the menu.
+1. Download the **ZERIX-CLIENT-MCPACK** artifact from a successful GitHub Actions run.
+2. Open the `.mcpack` file with Minecraft to import it.
+3. Enable **ZERIX CLIENT V2** under Global Resources or the world's Resource Packs.
+4. Join a world and open the pause menu. Select **ZERIX OPTIONS**.
 
-Minimum engine version declared by the packs: 1.21.50.
+## Build
+
+GitHub Actions validates the Resource Pack JSON/UI references, renders the supplied SVG textures to PNG, packages the Resource Pack as a `.mcpack`, and uploads it as an artifact. It does not launch Minecraft, so in-game compatibility still needs to be checked on the target Bedrock version.
