@@ -246,57 +246,6 @@
                           }
                         },
                         {
-                          "badge_preview": {
-                            "type": "panel",
-                            "size": [
-                              130,
-                              28
-                            ],
-                            "anchor_from": "center",
-                            "anchor_to": "center",
-                            "offset": [
-                              0,
-                              -12
-                            ],
-                            "bindings": [
-                              {
-                                "binding_type": "view",
-                                "source_control_name": "zerix_badge_preview_state",
-                                "source_property_name": "#toggle_state",
-                                "target_property_name": "#visible"
-                              }
-                            ],
-                            "controls": [
-                              {
-                                "badge_bg": {
-                                  "type": "image",
-                                  "texture": "textures/ui/Black",
-                                  "alpha": 0.85,
-                                  "size": [
-                                    "100%",
-                                    "100%"
-                                  ]
-                                }
-                              },
-                              {
-                                "badge_text": {
-                                  "type": "label",
-                                  "text": "ZERIX  |  ACTIVE",
-                                  "font_type": "smooth",
-                                  "font_size": "small",
-                                  "color": [
-                                    1,
-                                    0.14,
-                                    0.28
-                                  ],
-                                  "anchor_from": "center",
-                                  "anchor_to": "center"
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
                           "theme_label": {
                             "type": "label",
                             "text": "THEME PRESET: RED / BLACK",
@@ -330,6 +279,58 @@
                             "$button_text": "BACK",
                             "$toggle_name": "zerix_settings_open",
                             "$toggle_view_binding_name": "zerix_settings_open_state"
+                          }
+                        },
+                        {
+                          "badge_preview_bg": {
+                            "type": "image",
+                            "texture": "textures/ui/Black",
+                            "alpha": 0.85,
+                            "size": [
+                              130,
+                              28
+                            ],
+                            "anchor_from": "center",
+                            "anchor_to": "center",
+                            "offset": [
+                              0,
+                              -12
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "view",
+                                "source_control_name": "zerix_badge_preview_state",
+                                "source_property_name": "#toggle_state",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "badge_preview_text": {
+                            "type": "label",
+                            "text": "ZERIX  |  ACTIVE",
+                            "font_type": "smooth",
+                            "font_size": "small",
+                            "color": [
+                              1,
+                              0.14,
+                              0.28
+                            ],
+                            "anchor_from": "center",
+                            "anchor_to": "center",
+                            "offset": [
+                              0,
+                              -12
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "view",
+                                "source_control_name": "zerix_badge_preview_state",
+                                "source_property_name": "#toggle_state",
+                                "target_property_name": "#visible"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -463,131 +464,6 @@
                           }
                         },
                         {
-                          "preview_area": {
-                            "type": "panel",
-                            "size": [
-                              300,
-                              70
-                            ],
-                            "anchor_from": "center",
-                            "anchor_to": "center",
-                            "offset": [
-                              0,
-                              24
-                            ],
-                            "controls": [
-                              {
-                                "cps_preview": {
-                                  "type": "label",
-                                  "text": "CPS: --",
-                                  "font_type": "smooth",
-                                  "font_size": "small",
-                                  "color": [
-                                    1,
-                                    1,
-                                    1
-                                  ],
-                                  "offset": [
-                                    -90,
-                                    -14
-                                  ],
-                                  "anchor_from": "center",
-                                  "anchor_to": "center",
-                                  "bindings": [
-                                    {
-                                      "binding_type": "view",
-                                      "source_control_name": "zerix_preview_cps_state",
-                                      "source_property_name": "#toggle_state",
-                                      "target_property_name": "#visible"
-                                    }
-                                  ]
-                                }
-                              },
-                              {
-                                "fps_preview": {
-                                  "type": "label",
-                                  "text": "FPS: --",
-                                  "font_type": "smooth",
-                                  "font_size": "small",
-                                  "color": [
-                                    1,
-                                    1,
-                                    1
-                                  ],
-                                  "offset": [
-                                    90,
-                                    -14
-                                  ],
-                                  "anchor_from": "center",
-                                  "anchor_to": "center",
-                                  "bindings": [
-                                    {
-                                      "binding_type": "view",
-                                      "source_control_name": "zerix_preview_fps_state",
-                                      "source_property_name": "#toggle_state",
-                                      "target_property_name": "#visible"
-                                    }
-                                  ]
-                                }
-                              },
-                              {
-                                "keys_preview": {
-                                  "type": "label",
-                                  "text": "W   A   S   D",
-                                  "font_type": "smooth",
-                                  "font_size": "small",
-                                  "color": [
-                                    1,
-                                    1,
-                                    1
-                                  ],
-                                  "offset": [
-                                    -90,
-                                    16
-                                  ],
-                                  "anchor_from": "center",
-                                  "anchor_to": "center",
-                                  "bindings": [
-                                    {
-                                      "binding_type": "view",
-                                      "source_control_name": "zerix_preview_keys_state",
-                                      "source_property_name": "#toggle_state",
-                                      "target_property_name": "#visible"
-                                    }
-                                  ]
-                                }
-                              },
-                              {
-                                "ping_preview": {
-                                  "type": "label",
-                                  "text": "PING: --",
-                                  "font_type": "smooth",
-                                  "font_size": "small",
-                                  "color": [
-                                    1,
-                                    1,
-                                    1
-                                  ],
-                                  "offset": [
-                                    90,
-                                    16
-                                  ],
-                                  "anchor_from": "center",
-                                  "anchor_to": "center",
-                                  "bindings": [
-                                    {
-                                      "binding_type": "view",
-                                      "source_control_name": "zerix_preview_ping_state",
-                                      "source_property_name": "#toggle_state",
-                                      "target_property_name": "#visible"
-                                    }
-                                  ]
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
                           "hud_note": {
                             "type": "label",
                             "text": "PREVIEW ONLY — LIVE STATS / DRAGGING NEED GAME CODE",
@@ -621,6 +497,114 @@
                             "$button_text": "BACK",
                             "$toggle_name": "zerix_edit_hud_open",
                             "$toggle_view_binding_name": "zerix_edit_hud_open_state"
+                          }
+                        },
+                        {
+                          "cps_preview": {
+                            "type": "label",
+                            "text": "CPS: --",
+                            "font_type": "smooth",
+                            "font_size": "small",
+                            "color": [
+                              1,
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              -90,
+                              10
+                            ],
+                            "anchor_from": "center",
+                            "anchor_to": "center",
+                            "bindings": [
+                              {
+                                "binding_type": "view",
+                                "source_control_name": "zerix_preview_cps_state",
+                                "source_property_name": "#toggle_state",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fps_preview": {
+                            "type": "label",
+                            "text": "FPS: --",
+                            "font_type": "smooth",
+                            "font_size": "small",
+                            "color": [
+                              1,
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              90,
+                              10
+                            ],
+                            "anchor_from": "center",
+                            "anchor_to": "center",
+                            "bindings": [
+                              {
+                                "binding_type": "view",
+                                "source_control_name": "zerix_preview_fps_state",
+                                "source_property_name": "#toggle_state",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "keys_preview": {
+                            "type": "label",
+                            "text": "W   A   S   D",
+                            "font_type": "smooth",
+                            "font_size": "small",
+                            "color": [
+                              1,
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              -90,
+                              42
+                            ],
+                            "anchor_from": "center",
+                            "anchor_to": "center",
+                            "bindings": [
+                              {
+                                "binding_type": "view",
+                                "source_control_name": "zerix_preview_keys_state",
+                                "source_property_name": "#toggle_state",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "ping_preview": {
+                            "type": "label",
+                            "text": "PING: --",
+                            "font_type": "smooth",
+                            "font_size": "small",
+                            "color": [
+                              1,
+                              1,
+                              1
+                            ],
+                            "offset": [
+                              90,
+                              42
+                            ],
+                            "anchor_from": "center",
+                            "anchor_to": "center",
+                            "bindings": [
+                              {
+                                "binding_type": "view",
+                                "source_control_name": "zerix_preview_ping_state",
+                                "source_property_name": "#toggle_state",
+                                "target_property_name": "#visible"
+                              }
+                            ]
                           }
                         }
                       ]
