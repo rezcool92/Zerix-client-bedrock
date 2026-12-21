@@ -5,7 +5,8 @@
 | Single Resource Pack | Implemented | One .mcpack; no Behavior Pack |
 | Pause-screen ZERIX entry | UI prototype | Injected through JSON UI modification; requires in-game verification |
 | ZERIX menu panel | UI prototype | Red/black panel layout |
-| Settings surface | Visual scaffold | Not connected to gameplay settings |
+| Settings navigation | Implemented in UI prototype | Settings control opens a dedicated panel; Back control returns to the main ZERIX panel. Runtime behavior still requires Minecraft testing |
+| Settings values | Informational only | Theme/HUD/gameplay rows are labels, not persistent switches or engine settings |
 | Edit HUD surface | Visual scaffold | No drag-and-drop positioning yet |
 | Graphics surface | Visual scaffold | Visual section only; no engine-level graphics controls |
 | HUD badge | UI prototype | Static Resource Pack UI element |
