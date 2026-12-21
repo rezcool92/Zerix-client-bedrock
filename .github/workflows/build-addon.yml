@@ -1,4 +1,4 @@
-name: Build ZERIX Bedrock Add-on
+name: Build and validate ZERIX Bedrock Add-on
 
 on:
   workflow_dispatch:
@@ -7,28 +7,50 @@ on:
     paths:
       - "BehaviorPack/**"
       - "ResourcePack/**"
+      - "docs/**"
+      - "README.md"
       - ".github/workflows/build-addon.yml"
 
 jobs:
-  build:
+  validate-and-build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate pack manifests
+      - name: Validate manifests and pack pairing
         run: |
-          python -m json.tool BehaviorPack/manifest.json > /dev/null
-          python -m json.tool ResourcePack/manifest.json > /dev/null
-          test -f BehaviorPack/scripts/main.js
+          python - <<'PY'
+          import json, pathlib
+          bp = json.loads(pathlib.Path("BehaviorPack/manifest.json").read_text())
+          rp = json.loads(pathlib.Path("ResourcePack/manifest.json").read_text())
+          assert bp["header"]["min_engine_version"] == [1, 21, 50]
+          assert rp["header"]["min_engine_version"] == [1, 21, 50]
+          deps = bp["dependencies"]
+          assert any(d.get("module_name") == "@minecraft/server" and d.get("version") == "1.16.0" for d in deps)
+          assert any(d.get("module_name") == "@minecraft/server-ui" and d.get("version") == "1.3.0" for d in deps)
+          assert any(d.get("uuid") == rp["header"]["uuid"] and d.get("version") == rp["header"]["version"] for d in deps)
+          assert pathlib.Path("BehaviorPack/scripts/main.js").is_file()
+          assert pathlib.Path("BehaviorPack/scripts/main.js").stat().st_size > 1000
+          print("Manifest and pack dependency validation passed.")
+          PY
 
-      - name: Package mcaddon
+      - name: Validate JavaScript syntax
+        run: node --input-type=module --check < BehaviorPack/scripts/main.js
+
+      - name: Package MCPACK files and MCADDON
         run: |
-          mkdir -p dist
-          cd "$GITHUB_WORKSPACE"
-          zip -r dist/ZERIX-CLIENT-BEDROCK.mcaddon BehaviorPack ResourcePack
+          set -euo pipefail
+          mkdir -p dist/staging
+          (cd BehaviorPack && zip -qr ../dist/staging/ZERIX-Behavior.mcpack .)
+          (cd ResourcePack && zip -qr ../dist/staging/ZERIX-Resources.mcpack .)
+          (cd dist/staging && zip -q ../ZERIX-CLIENT-BEDROCK.mcaddon ZERIX-Behavior.mcpack ZERIX-Resources.mcpack)
+          unzip -t dist/staging/ZERIX-Behavior.mcpack
+          unzip -t dist/staging/ZERIX-Resources.mcpack
+          unzip -t dist/ZERIX-CLIENT-BEDROCK.mcaddon
+          ls -lh dist/ZERIX-CLIENT-BEDROCK.mcaddon
 
-      - name: Upload add-on artifact
+      - name: Upload installable add-on
         uses: actions/upload-artifact@v4
         with:
           name: ZERIX-CLIENT-BEDROCK
