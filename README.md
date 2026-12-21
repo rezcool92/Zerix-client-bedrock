@@ -1,32 +1,28 @@
-# ZERIX CLIENT — Bedrock Resource Pack
+# ZERIX CLIENT — Bedrock Add-On
 
-ZERIX is being converted into a **single standalone Minecraft Bedrock Resource Pack**. Install the generated .mcpack and activate it from **Settings → Global Resources** or the world's **Resource Packs** screen.
+ZERIX now ships as one **.mcaddon** import containing a Resource Pack and a Behavior Pack. Import the file with Minecraft, then activate both packs for the world.
 
-## Current build
+## Open the client menu
 
-- One Resource Pack only; no Behavior Pack dependency.
-- Minimum target: Minecraft Bedrock 1.21.50.
-- Adds a small ZERIX brand badge to the HUD through JSON UI.
-- Uses the built-in Minecraft black UI texture; no external assets are required.
+Join a world with both ZERIX packs enabled and type:
 
-## Important limitations
+`!zerix`
 
-A resource pack can replace textures, sounds, fonts, and supported JSON UI layouts. It cannot run JavaScript or access live gameplay input and performance counters.
+You can also run `/scriptevent zerix:open` if cheats are enabled.
 
-Therefore these features are **not implemented by this standalone pack**:
-- Interactive SETTINGS / EDIT HUD screens and script-driven buttons.
-- Live CPS, FPS measurement, and live WASD input detection.
-- Global brightness or Motion Blur controls.
+## Included
 
-The previous prototype used a Behavior Pack for scripts. That script pack has been removed from this standalone branch so users only install one .mcpack. Features that require code execution must not be represented as working resource-pack features.
+- **SETTINGS:** enable/disable the ZERIX action-bar HUD, coordinates, interaction counter, and in-game clock.
+- **EDIT HUD:** choose which supported HUD modules appear and use a compact text layout.
+- **GRAPHICS:** select a ZERIX interface color preset.
+- Settings are saved per player using dynamic properties.
 
-## Install
+## Honest feature limits
 
-1. Download ZERIX-CLIENT.mcpack from the latest successful GitHub Actions run.
-2. Open the .mcpack with Minecraft to import it.
-3. Enable **ZERIX CLIENT** under Global Resources or a world's Resource Packs.
-4. Enter a world and check whether the ZERIX HUD badge appears.
+Bedrock's stable Script API does not expose a reliable live FPS counter, raw keyboard WASD key states, global brightness control, or a Motion Blur switch. The interaction counter counts block/entity interaction events; it is **not** a true mouse/touch CPS meter. The HUD uses the action bar, whose screen position is controlled by Minecraft. These features are not presented as working controls.
 
-## Build validation
+The Resource Pack's custom JSON HUD badge is experimental and may vary by Bedrock version. The script-driven menus are provided by the Behavior Pack in the same .mcaddon.
 
-GitHub Actions checks the manifest and JSON UI files, packages the Resource Pack as .mcpack, and validates the archive. A successful CI build confirms packaging and JSON syntax only; it does not replace an in-game compatibility test.
+## Build
+
+GitHub Actions validates the manifests and JavaScript syntax, then packages both packs into `ZERIX-CLIENT.mcaddon`. CI validation does not replace an in-game test on the target Minecraft version.
