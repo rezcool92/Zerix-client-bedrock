@@ -2,12 +2,12 @@
   "format_version": 2,
   "header": {
     "name": "ZERIX CLIENT Resources",
-    "description": "Resource assets for ZERIX Bedrock",
+    "description": "Resource pack paired with ZERIX CLIENT",
     "uuid": "a1f4a7a8-8f4b-4f15-9d2d-8b7f5ef2e9a2",
     "version": [
       0,
       1,
-      0
+      1
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         0,
         1,
-        0
+        1
       ]
     }
   ]
