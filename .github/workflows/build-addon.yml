@@ -16,6 +16,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Render ZERIX SVG assets to PNG textures
+        run: |
+          python -m pip install --quiet cairosvg
+          python - <<'PY'
+          import pathlib, cairosvg
+          root = pathlib.Path('ResourcePack/textures/ui/zerix')
+          for source in root.glob('*.svg'):
+              target = source.with_suffix('.png')
+              cairosvg.svg2png(url=str(source), write_to=str(target), output_width=1280 if source.stem == 'menu_background' else (900 if source.stem == 'zerix_logo' else 128), output_height=720 if source.stem == 'menu_background' else (260 if source.stem == 'zerix_logo' else 128))
+              print(f'Rendered {target}')
+          PY
       - name: Validate Resource Pack
         run: |
           python - <<'PY'
