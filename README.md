@@ -1,20 +1,17 @@
-# ZERIX CLIENT — Bedrock Resource Pack
+# ZERIX CLIENT V2 — Bedrock Resource Pack
 
-ZERIX is packaged as one **.mcpack** Resource Pack. Its UI is built with Bedrock JSON UI definitions, following the resource-pack-only approach used by CM Client.
+ZERIX V2 is a single **.mcpack Resource Pack**. It does not install a Behavior Pack or Script API module.
 
-## Current UI prototype
+## V2 menu
 
-- Adds a **ZERIX CLIENT** entry to the Pause screen.
-- Opens a dark red-accented ZERIX panel.
-- Includes Settings, Edit HUD, and Graphics section surfaces.
-- Includes a minimal ZERIX HUD badge.
+- Adds a ZERIX OPTIONS entry to the in-game Pause screen.
+- Opens a dark red/black menu with SETTINGS and EDIT HUD sections.
+- SETTINGS contains a working UI toggle for its ZERIX badge preview.
+- EDIT HUD contains independent visibility toggles for CPS, FPS, Keystrokes, and Ping preview labels.
+- Back/Close controls use the same toggle state as their matching page/menu.
 
-## Important limitations
+## Important limits (not hidden)
 
-This is a Resource Pack UI implementation, not a Script API add-on. UI buttons and visual toggles do not automatically grant access to game internals. In particular, a Resource Pack alone cannot reliably read live FPS, raw WASD key states, true CPS, or apply global Motion Blur/Brightness settings. The current Settings/Edit HUD/Graphics surfaces are UI scaffolding and are not yet wired to gameplay settings or draggable HUD controls.
+The CPS/FPS/Keystrokes/Ping labels are **visual previews only**. A Resource Pack alone cannot read true live CPS, raw keyboard state, FPS, or ping, persist custom settings, or implement draggable HUD positioning. Those require game-side code or supported APIs; this pack does not fake live values.
 
-Bedrock's internal UI schema can change between releases. GitHub Actions checks JSON syntax and packaging, but only an in-game test on the target Bedrock version can confirm that the Pause-screen injection and menu render correctly.
-
-## Install
-
-Import ZERIX-CLIENT.mcpack, then activate it under Resource Packs for the world (or globally where supported).
+The GitHub workflow validates JSON structure and packages the .mcpack. It cannot run Minecraft. The Pause screen injection and control behavior still need an in-game test on the target Bedrock version (minimum engine version 1.21.50).
