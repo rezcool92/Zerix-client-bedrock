@@ -1,136 +1,188 @@
 import { system, world } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 
-const defaults = {
-  fps: true,
-  keyboardMini: true,
-  cps: false,
-  hudStyle: 0,
-  accent: 0,
-  showCoordinates: false
-};
-const playerSettings = new Map();
+/*
+ * ZERIX Bedrock prototype.
+ * API baseline: @minecraft/server 1.16.0 and @minecraft/server-ui 1.3.0.
+ * Optional Player.inputInfo is checked at runtime because it was added after
+ * the 1.21.50 baseline; older clients still get the menus and non-input HUD.
+ */
 
-function cfg(player) {
-  if (!playerSettings.has(player.id)) playerSettings.set(player.id, { ...defaults });
-  return playerSettings.get(player.id);
+const DEFAULTS = {
+  keyboardMini: true,
+  fpsDemo: true,
+  coordinates: false,
+  hudLayout: 0,
+  theme: 0
+};
+
+const configs = new Map();
+const THEMES = ["§c", "§a", "§f"];
+const LAYOUTS = ["Compact", "Standard", "Spaced"];
+
+function getConfig(player) {
+  if (!configs.has(player.id)) {
+    configs.set(player.id, { ...DEFAULTS });
+  }
+  return configs.get(player.id);
 }
 
-const accents = ["§c", "§a", "§f"];
-function color(c) { return accents[c.accent] ?? "§c"; }
+function getTheme(config) {
+  return THEMES[config.theme] || THEMES[0];
+}
 
-function openMenu(player) {
+function showMenu(player) {
   new ActionFormData()
     .title("§l§cZERIX CLIENT")
-    .body("§8━━━━━━━━━━━━━━━━\n§7CLIENT CONTROL CENTER\n§8Choose a category")
+    .body("§8━━━━━━━━━━━━━━━━━━\n§7CLIENT CONTROL CENTER\n§8━━━━━━━━━━━━━━━━━━\n§7Choose a section.")
     .button("§cSETTINGS")
     .button("§aEDIT HUD")
     .button("§bGRAPHICS")
     .button("§7CLOSE")
     .show(player)
-    .then(r => {
-      if (r.canceled || r.selection === 3) return;
-      if (r.selection === 0) openSettings(player);
-      if (r.selection === 1) openHud(player);
-      if (r.selection === 2) openGraphics(player);
+    .then((result) => {
+      if (result.canceled || result.selection === 3) return;
+      if (result.selection === 0) showSettings(player);
+      else if (result.selection === 1) showHudEditor(player);
+      else if (result.selection === 2) showGraphics(player);
     })
-    .catch(() => {});
+    .catch((error) => {
+      try { player.sendMessage("§c[ZERIX] Could not open menu: " + error); } catch {}
+    });
 }
 
-function openSettings(player) {
-  const c = cfg(player);
+function showSettings(player) {
+  const config = getConfig(player);
+
   new ModalFormData()
-    .title("§l§cSETTINGS")
-    .toggle("Keyboard Mini", { defaultValue: c.keyboardMini })
-    .toggle("FPS display (demo value: 60)", { defaultValue: c.fps })
-    .toggle("Coordinates display", { defaultValue: c.showCoordinates })
-    .submitButton("SAVE")
+    .title("§l§cZERIX SETTINGS")
+    .toggle("KEYBOARD MINI", config.keyboardMini)
+    .toggle("FPS (demo value: 60)", config.fpsDemo)
+    .toggle("COORDINATES", config.coordinates)
+    .submitButton("SAVE SETTINGS")
     .show(player)
-    .then(r => {
-      if (r.canceled || !r.formValues) return;
-      c.keyboardMini = Boolean(r.formValues[0]);
-      c.fps = Boolean(r.formValues[1]);
-      c.showCoordinates = Boolean(r.formValues[2]);
+    .then((result) => {
+      if (result.canceled || !result.formValues) return;
+      config.keyboardMini = Boolean(result.formValues[0]);
+      config.fpsDemo = Boolean(result.formValues[1]);
+      config.coordinates = Boolean(result.formValues[2]);
       player.sendMessage("§c[ZERIX] §7Settings saved for this session.");
-      openMenu(player);
+      showMenu(player);
     })
     .catch(() => {});
 }
 
-function openHud(player) {
-  const c = cfg(player);
+function showHudEditor(player) {
+  const config = getConfig(player);
+
   new ModalFormData()
     .title("§l§aEDIT HUD")
-    .toggle("Show Keyboard Mini", { defaultValue: c.keyboardMini })
-    .toggle("Show FPS demo", { defaultValue: c.fps })
-    .toggle("Show Coordinates", { defaultValue: c.showCoordinates })
-    .dropdown("HUD layout", ["Compact", "Standard", "Spaced"], { defaultValueIndex: c.hudStyle })
+    .toggle("Show Keyboard Mini", config.keyboardMini)
+    .toggle("Show FPS demo", config.fpsDemo)
+    .toggle("Show Coordinates", config.coordinates)
+    .dropdown("HUD spacing", LAYOUTS, config.hudLayout)
     .submitButton("APPLY HUD")
     .show(player)
-    .then(r => {
-      if (r.canceled || !r.formValues) return;
-      c.keyboardMini = Boolean(r.formValues[0]);
-      c.fps = Boolean(r.formValues[1]);
-      c.showCoordinates = Boolean(r.formValues[2]);
-      c.hudStyle = Number(r.formValues[3]) || 0;
-      player.sendMessage("§a[ZERIX] §7HUD layout applied.");
-      openMenu(player);
+    .then((result) => {
+      if (result.canceled || !result.formValues) return;
+      config.keyboardMini = Boolean(result.formValues[0]);
+      config.fpsDemo = Boolean(result.formValues[1]);
+      config.coordinates = Boolean(result.formValues[2]);
+      config.hudLayout = Math.max(0, Math.min(2, Number(result.formValues[3]) || 0));
+      player.sendMessage("§a[ZERIX] §7HUD settings applied.");
+      showMenu(player);
     })
     .catch(() => {});
 }
 
-function openGraphics(player) {
-  const c = cfg(player);
-  let mode = "Unavailable";
-  try { mode = String(player.graphicsMode); } catch {}
+function showGraphics(player) {
+  const config = getConfig(player);
+  let graphicsMode = "Not available on this game build";
+
+  // graphicsMode is read-only and may not exist in the 1.21.50 baseline.
+  try {
+    const mode = player["graphicsMode"];
+    if (mode !== undefined) graphicsMode = String(mode);
+  } catch {}
+
   new ModalFormData()
-    .title("§l§bGRAPHICS")
-    .dropdown("ZERIX HUD theme", ["Neon Red", "Neon Green", "Clean White"], { defaultValueIndex: c.accent })
-    .toggle("Compact HUD spacing", { defaultValue: c.hudStyle === 0 })
+    .title("§l§bZERIX GRAPHICS")
+    .dropdown("ZERIX HUD accent", ["Neon Red", "Neon Green", "Clean White"], config.theme)
+    .dropdown("HUD spacing", LAYOUTS, config.hudLayout)
+    .submitButton("APPLY GRAPHICS")
     .show(player)
-    .then(r => {
-      if (r.canceled || !r.formValues) return;
-      c.accent = Number(r.formValues[0]) || 0;
-      c.hudStyle = r.formValues[1] ? 0 : 1;
-      player.sendMessage("§b[ZERIX GRAPHICS] §7HUD theme updated. Client graphics mode: " + mode);
-      player.sendMessage("§8Note: Minecraft controls render quality, brightness and motion blur outside the Script API.");
-      openMenu(player);
+    .then((result) => {
+      if (result.canceled || !result.formValues) return;
+      config.theme = Math.max(0, Math.min(2, Number(result.formValues[0]) || 0));
+      config.hudLayout = Math.max(0, Math.min(2, Number(result.formValues[1]) || 0));
+      player.sendMessage("§b[ZERIX] §7HUD appearance updated.");
+      player.sendMessage("§8Minecraft graphics mode (read-only): " + graphicsMode);
+      player.sendMessage("§8Brightness and Motion Blur are not exposed as global client controls by this stable script API.");
+      showMenu(player);
     })
     .catch(() => {});
 }
 
-world.afterEvents.scriptEventReceive.subscribe(event => {
+function readMovement(player) {
+  // InputInfo was added after the 1.21.50 API baseline. Access it defensively:
+  // 1.21.50 remains usable, while newer versions can show movement direction.
+  try {
+    const inputInfo = player["inputInfo"];
+    if (inputInfo && typeof inputInfo.getMovementVector === "function") {
+      const movement = inputInfo.getMovementVector();
+      return { x: movement.x, y: movement.y, available: true };
+    }
+  } catch {}
+  return { x: 0, y: 0, available: false };
+}
+
+function renderHud(player) {
+  const config = getConfig(player);
+  const theme = getTheme(config);
+  const sections = [];
+
+  if (config.keyboardMini) {
+    const movement = readMovement(player);
+    const active = (isDown, key) => isDown ? theme + "[" + key + "]§r" : "§7[" + key + "]§r";
+    if (movement.available) {
+      sections.push(
+        active(movement.y > 0.15, "W") +
+        active(movement.x < -0.15, "A") +
+        active(movement.y < -0.15, "S") +
+        active(movement.x > 0.15, "D")
+      );
+    } else {
+      sections.push("§7[W][A][S][D] §8(input API unavailable)");
+    }
+  }
+
+  if (config.fpsDemo) sections.push("§7FPS §f60§8 (DEMO)");
+
+  if (config.coordinates) {
+    const location = player.location;
+    sections.push(
+      "§7XYZ §f" +
+      Math.floor(location.x) + " " +
+      Math.floor(location.y) + " " +
+      Math.floor(location.z)
+    );
+  }
+
+  if (sections.length > 0) {
+    const separator = config.hudLayout === 2 ? "   " : " §8| ";
+    player.onScreenDisplay.setActionBar(sections.join(separator));
+  }
+}
+
+world.afterEvents.scriptEventReceive.subscribe((event) => {
   if (event.id !== "zerix:open") return;
   const player = event.sourceEntity;
   if (!player || player.typeId !== "minecraft:player") return;
-  openMenu(player);
+  showMenu(player);
 });
 
 system.runInterval(() => {
   for (const player of world.getPlayers()) {
-    const c = cfg(player);
-    const tint = color(c);
-    const parts = [];
-
-    if (c.keyboardMini) {
-      let x = 0, y = 0;
-      try {
-        const movement = player.inputInfo.getMovementVector();
-        x = movement.x;
-        y = movement.y;
-      } catch {}
-      const key = (active, label) => active ? tint + "[" + label + "]§r" : "§7[" + label + "]§r";
-      const gap = c.hudStyle === 0 ? "" : " ";
-      parts.push(key(y > 0.15, "W") + gap + key(x < -0.15, "A") + gap + key(y < -0.15, "S") + gap + key(x > 0.15, "D"));
-    }
-    if (c.fps) parts.push("§7FPS §f60§8*");
-    if (c.showCoordinates) {
-      const p = player.location;
-      parts.push("§7XYZ §f" + Math.floor(p.x) + " " + Math.floor(p.y) + " " + Math.floor(p.z));
-    }
-    if (parts.length) {
-      const separator = c.hudStyle === 2 ? "   " : " §8| ";
-      player.onScreenDisplay.setActionBar(parts.join(separator));
-    }
+    try { renderHud(player); } catch {}
   }
 }, 2);
