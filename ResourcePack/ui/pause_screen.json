@@ -6,14 +6,14 @@
         "array_name": "controls",
         "operation": "insert_back",
         "value": {
-          "zerix_menu_button@zerix.open_button": {}
+          "zerix_options_entry@zerix.pause_entry": {}
         }
       },
       {
         "array_name": "controls",
         "operation": "insert_back",
         "value": {
-          "zerix_menu_panel@zerix.menu_root": {}
+          "zerix_options_menu@zerix.menu_root": {}
         }
       }
     ]
