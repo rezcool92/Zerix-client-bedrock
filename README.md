@@ -1,28 +1,20 @@
-# ZERIX CLIENT — Bedrock Add-On
+# ZERIX CLIENT — Bedrock Resource Pack
 
-ZERIX now ships as one **.mcaddon** import containing a Resource Pack and a Behavior Pack. Import the file with Minecraft, then activate both packs for the world.
+ZERIX is packaged as one **.mcpack** Resource Pack. Its UI is built with Bedrock JSON UI definitions, following the resource-pack-only approach used by CM Client.
 
-## Open the client menu
+## Current UI prototype
 
-Join a world with both ZERIX packs enabled and type:
+- Adds a **ZERIX CLIENT** entry to the Pause screen.
+- Opens a dark red-accented ZERIX panel.
+- Includes Settings, Edit HUD, and Graphics section surfaces.
+- Includes a minimal ZERIX HUD badge.
 
-`!zerix`
+## Important limitations
 
-You can also run `/scriptevent zerix:open` if cheats are enabled.
+This is a Resource Pack UI implementation, not a Script API add-on. UI buttons and visual toggles do not automatically grant access to game internals. In particular, a Resource Pack alone cannot reliably read live FPS, raw WASD key states, true CPS, or apply global Motion Blur/Brightness settings. The current Settings/Edit HUD/Graphics surfaces are UI scaffolding and are not yet wired to gameplay settings or draggable HUD controls.
 
-## Included
+Bedrock's internal UI schema can change between releases. GitHub Actions checks JSON syntax and packaging, but only an in-game test on the target Bedrock version can confirm that the Pause-screen injection and menu render correctly.
 
-- **SETTINGS:** enable/disable the ZERIX action-bar HUD, coordinates, interaction counter, and in-game clock.
-- **EDIT HUD:** choose which supported HUD modules appear and use a compact text layout.
-- **GRAPHICS:** select a ZERIX interface color preset.
-- Settings are saved per player using dynamic properties.
+## Install
 
-## Honest feature limits
-
-Bedrock's stable Script API does not expose a reliable live FPS counter, raw keyboard WASD key states, global brightness control, or a Motion Blur switch. The interaction counter counts block/entity interaction events; it is **not** a true mouse/touch CPS meter. The HUD uses the action bar, whose screen position is controlled by Minecraft. These features are not presented as working controls.
-
-The Resource Pack's custom JSON HUD badge is experimental and may vary by Bedrock version. The script-driven menus are provided by the Behavior Pack in the same .mcaddon.
-
-## Build
-
-GitHub Actions validates the manifests and JavaScript syntax, then packages both packs into `ZERIX-CLIENT.mcaddon`. CI validation does not replace an in-game test on the target Minecraft version.
+Import ZERIX-CLIENT.mcpack, then activate it under Resource Packs for the world (or globally where supported).
