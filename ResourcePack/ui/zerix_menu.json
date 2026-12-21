@@ -1,19 +1,19 @@
 {
   "namespace": "zerix",
-  "open_button": {
+  "pause_entry": {
     "type": "panel",
-    "size": [112, 26],
-    "anchor_from": "bottom_middle",
-    "anchor_to": "bottom_middle",
-    "offset": [0, -28],
+    "size": [150, 28],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "offset": [0, 118],
     "controls": [
       {
-        "zerix_open_toggle@common.toggle": {
+        "entry_toggle@common.toggle": {
           "$toggle_name": "zerix_menu_toggle",
-          "$unchecked_control": "zerix.open_button_visual",
-          "$checked_control": "zerix.open_button_visual",
-          "$unchecked_hover_control": "zerix.open_button_hover",
-          "$checked_hover_control": "zerix.open_button_hover",
+          "$unchecked_control": "zerix.entry_visual",
+          "$checked_control": "zerix.entry_visual",
+          "$unchecked_hover_control": "zerix.entry_hover",
+          "$checked_hover_control": "zerix.entry_hover",
           "$toggle_default_state": false,
           "size": ["100%", "100%"],
           "button_mappings": [
@@ -24,27 +24,26 @@
       }
     ]
   },
-  "open_button_visual": {
+  "entry_visual": {
     "type": "image",
     "texture": "textures/ui/Black",
-    "alpha": 0.92,
+    "alpha": 0.96,
     "size": ["100%", "100%"],
     "controls": [
       {
-        "accent": {
+        "entry_accent": {
           "type": "image",
           "texture": "textures/ui/Black",
-          "color": [1, 0.12, 0.25],
-          "alpha": 0.95,
+          "color": [1, 0.10, 0.22],
           "size": [3, "100%"],
           "anchor_from": "left_middle",
           "anchor_to": "left_middle"
         }
       },
       {
-        "label": {
+        "entry_label": {
           "type": "label",
-          "text": "ZERIX CLIENT",
+          "text": "ZERIX OPTIONS",
           "font_type": "smooth",
           "font_size": "small",
           "color": [1, 1, 1],
@@ -54,7 +53,7 @@
       }
     ]
   },
-  "open_button_hover@zerix.open_button_visual": {"alpha": 1},
+  "entry_hover@zerix.entry_visual": {"alpha": 1},
   "menu_root": {
     "type": "panel",
     "layer": 5000,
@@ -62,7 +61,7 @@
     "bindings": [
       {
         "binding_type": "view",
-        "source_control_name": "zerix_open_toggle",
+        "source_control_name": "entry_toggle",
         "source_property_name": "#toggle_state",
         "target_property_name": "#visible"
       }
@@ -81,7 +80,7 @@
           "type": "image",
           "texture": "textures/ui/Black",
           "alpha": 0.98,
-          "size": [330, 218],
+          "size": [360, 270],
           "anchor_from": "center",
           "anchor_to": "center",
           "controls": [
@@ -89,32 +88,20 @@
               "top_accent": {
                 "type": "image",
                 "texture": "textures/ui/Black",
-                "color": [1, 0.12, 0.25],
+                "color": [1, 0.10, 0.22],
                 "size": ["100%", 3],
                 "anchor_from": "top_middle",
                 "anchor_to": "top_middle"
               }
             },
             {
-              "title": {
+              "logo": {
                 "type": "label",
                 "text": "ZERIX CLIENT",
                 "font_type": "smooth",
                 "font_size": "large",
                 "color": [1, 0.14, 0.28],
-                "offset": [0, -82],
-                "anchor_from": "center",
-                "anchor_to": "center"
-              }
-            },
-            {
-              "subtitle": {
-                "type": "label",
-                "text": "BEDROCK UI",
-                "font_type": "smooth",
-                "font_size": "small",
-                "color": [0.65, 0.68, 0.72],
-                "offset": [0, -60],
+                "offset": [0, -105],
                 "anchor_from": "center",
                 "anchor_to": "center"
               }
@@ -122,13 +109,13 @@
             {
               "settings_button@common.toggle": {
                 "$toggle_name": "zerix_settings_toggle",
-                "$unchecked_control": "zerix.settings_button_visual",
-                "$checked_control": "zerix.settings_button_visual",
-                "$unchecked_hover_control": "zerix.settings_button_hover",
-                "$checked_hover_control": "zerix.settings_button_hover",
+                "$unchecked_control": "zerix.menu_button_visual",
+                "$checked_control": "zerix.menu_button_visual",
+                "$unchecked_hover_control": "zerix.menu_button_hover",
+                "$checked_hover_control": "zerix.menu_button_hover",
                 "$toggle_default_state": false,
-                "size": [286, 34],
-                "offset": [0, -24],
+                "size": [310, 38],
+                "offset": [0, -48],
                 "anchor_from": "center",
                 "anchor_to": "center",
                 "button_mappings": [
@@ -138,63 +125,21 @@
               }
             },
             {
-              "edit_card": {
-                "type": "image",
-                "texture": "textures/ui/Black",
-                "alpha": 0.82,
-                "size": [286, 34],
-                "offset": [0, 18],
+              "edit_hud_button@common.toggle": {
+                "$toggle_name": "zerix_edit_hud_toggle",
+                "$unchecked_control": "zerix.menu_button_visual",
+                "$checked_control": "zerix.menu_button_visual",
+                "$unchecked_hover_control": "zerix.menu_button_hover",
+                "$checked_hover_control": "zerix.menu_button_hover",
+                "$toggle_default_state": false,
+                "size": [310, 38],
+                "offset": [0, 0],
                 "anchor_from": "center",
                 "anchor_to": "center",
-                "controls": [
-                  {
-                    "edit_label": {
-                      "type": "label",
-                      "text": "EDIT HUD  |  HUD LAYOUT",
-                      "color": [1, 1, 1],
-                      "font_type": "smooth",
-                      "font_size": "small",
-                      "anchor_from": "center",
-                      "anchor_to": "center"
-                    }
-                  }
+                "button_mappings": [
+                  {"from_button_id": "button.menu_select", "mapping_type": "pressed", "to_button_id": "button.menu_select"},
+                  {"from_button_id": "button.menu_ok", "mapping_type": "focused", "to_button_id": "button.menu_ok"}
                 ]
-              }
-            },
-            {
-              "graphics_card": {
-                "type": "image",
-                "texture": "textures/ui/Black",
-                "alpha": 0.82,
-                "size": [286, 34],
-                "offset": [0, 60],
-                "anchor_from": "center",
-                "anchor_to": "center",
-                "controls": [
-                  {
-                    "graphics_label": {
-                      "type": "label",
-                      "text": "GRAPHICS  |  VISUAL PRESETS",
-                      "color": [1, 1, 1],
-                      "font_type": "smooth",
-                      "font_size": "small",
-                      "anchor_from": "center",
-                      "anchor_to": "center"
-                    }
-                  }
-                ]
-              }
-            },
-            {
-              "footer": {
-                "type": "label",
-                "text": "ZERIX CLIENT",
-                "font_type": "smooth",
-                "font_size": "extra_small",
-                "color": [0.55, 0.58, 0.62],
-                "offset": [0, 94],
-                "anchor_from": "center",
-                "anchor_to": "center"
               }
             },
             {
@@ -214,85 +159,63 @@
                 ],
                 "controls": [
                   {
-                    "settings_accent": {
-                      "type": "image",
-                      "texture": "textures/ui/Black",
-                      "color": [1, 0.12, 0.25],
-                      "size": ["100%", 3],
-                      "anchor_from": "top_middle",
-                      "anchor_to": "top_middle"
-                    }
-                  },
-                  {
-                    "settings_title": {
+                    "page_title": {
                       "type": "label",
                       "text": "ZERIX SETTINGS",
                       "font_type": "smooth",
                       "font_size": "large",
                       "color": [1, 0.14, 0.28],
-                      "offset": [0, -76],
+                      "offset": [0, -102],
                       "anchor_from": "center",
                       "anchor_to": "center"
                     }
                   },
                   {
-                    "settings_subtitle": {
+                    "settings_theme": {
                       "type": "label",
-                      "text": "RESOURCE PACK OPTIONS",
-                      "font_type": "smooth",
-                      "font_size": "small",
-                      "color": [0.68, 0.7, 0.75],
-                      "offset": [0, -51],
-                      "anchor_from": "center",
-                      "anchor_to": "center"
-                    }
-                  },
-                  {
-                    "settings_row_1": {
-                      "type": "label",
-                      "text": "Theme: RED / BLACK",
+                      "text": "THEME  |  RED / BLACK",
                       "font_type": "smooth",
                       "font_size": "small",
                       "color": [1, 1, 1],
-                      "offset": [0, -12],
+                      "offset": [0, -54],
                       "anchor_from": "center",
                       "anchor_to": "center"
                     }
                   },
                   {
-                    "settings_row_2": {
+                    "settings_info": {
                       "type": "label",
-                      "text": "HUD: Resource-pack interface",
-                      "font_type": "smooth",
-                      "font_size": "small",
-                      "color": [1, 1, 1],
-                      "offset": [0, 17],
-                      "anchor_from": "center",
-                      "anchor_to": "center"
-                    }
-                  },
-                  {
-                    "settings_row_3": {
-                      "type": "label",
-                      "text": "Gameplay options: Not exposed by RP",
+                      "text": "HUD ELEMENTS CAN BE MANAGED IN EDIT HUD",
                       "font_type": "smooth",
                       "font_size": "small",
                       "color": [0.72, 0.74, 0.78],
-                      "offset": [0, 43],
+                      "offset": [0, -20],
                       "anchor_from": "center",
                       "anchor_to": "center"
                     }
                   },
                   {
-                    "back_button@common.toggle": {
+                    "settings_note": {
+                      "type": "label",
+                      "text": "Resource-pack limits apply to live game stats.",
+                      "font_type": "smooth",
+                      "font_size": "small",
+                      "color": [0.65, 0.67, 0.72],
+                      "offset": [0, 12],
+                      "anchor_from": "center",
+                      "anchor_to": "center"
+                    }
+                  },
+                  {
+                    "settings_back@common.toggle": {
                       "$toggle_name": "zerix_settings_toggle",
-                      "$unchecked_control": "zerix.back_button_visual",
-                      "$checked_control": "zerix.back_button_visual",
-                      "$unchecked_hover_control": "zerix.back_button_hover",
-                      "$checked_hover_control": "zerix.back_button_hover",
+                      "$unchecked_control": "zerix.back_visual",
+                      "$checked_control": "zerix.back_visual",
+                      "$unchecked_hover_control": "zerix.back_hover",
+                      "$checked_hover_control": "zerix.back_hover",
                       "$toggle_default_state": true,
-                      "size": [112, 28],
-                      "offset": [0, 78],
+                      "size": [120, 30],
+                      "offset": [0, 82],
                       "anchor_from": "center",
                       "anchor_to": "center",
                       "button_mappings": [
@@ -303,60 +226,206 @@
                   }
                 ]
               }
+            },
+            {
+              "edit_hud_page": {
+                "type": "image",
+                "texture": "textures/ui/Black",
+                "alpha": 1,
+                "size": ["100%", "100%"],
+                "layer": 11,
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_control_name": "edit_hud_button",
+                    "source_property_name": "#toggle_state",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "hud_title": {
+                      "type": "label",
+                      "text": "EDIT HUD",
+                      "font_type": "smooth",
+                      "font_size": "large",
+                      "color": [1, 0.14, 0.28],
+                      "offset": [0, -108],
+                      "anchor_from": "center",
+                      "anchor_to": "center"
+                    }
+                  },
+                  {
+                    "hud_subtitle": {
+                      "type": "label",
+                      "text": "HUD ELEMENTS  |  DISPLAY OPTIONS",
+                      "font_type": "smooth",
+                      "font_size": "small",
+                      "color": [0.72, 0.74, 0.78],
+                      "offset": [0, -78],
+                      "anchor_from": "center",
+                      "anchor_to": "center"
+                    }
+                  },
+                  {
+                    "cps_row": {
+                      "type": "label",
+                      "text": "CPS  -  visibility / position editor",
+                      "font_type": "smooth",
+                      "font_size": "small",
+                      "color": [1, 1, 1],
+                      "offset": [0, -43],
+                      "anchor_from": "center",
+                      "anchor_to": "center"
+                    }
+                  },
+                  {
+                    "keystrokes_row": {
+                      "type": "label",
+                      "text": "KEYSTROKES  -  visibility / style",
+                      "font_type": "smooth",
+                      "font_size": "small",
+                      "color": [1, 1, 1],
+                      "offset": [0, -13],
+                      "anchor_from": "center",
+                      "anchor_to": "center"
+                    }
+                  },
+                  {
+                    "fps_row": {
+                      "type": "label",
+                      "text": "FPS  -  visibility / style",
+                      "font_type": "smooth",
+                      "font_size": "small",
+                      "color": [1, 1, 1],
+                      "offset": [0, 17],
+                      "anchor_from": "center",
+                      "anchor_to": "center"
+                    }
+                  },
+                  {
+                    "hud_add_row": {
+                      "type": "label",
+                      "text": "ADD ELEMENTS  -  more HUD widgets",
+                      "font_type": "smooth",
+                      "font_size": "small",
+                      "color": [1, 1, 1],
+                      "offset": [0, 47],
+                      "anchor_from": "center",
+                      "anchor_to": "center"
+                    }
+                  },
+                  {
+                    "hud_note": {
+                      "type": "label",
+                      "text": "Drag positioning and live CPS/FPS need game-side code.",
+                      "font_type": "smooth",
+                      "font_size": "extra_small",
+                      "color": [0.65, 0.67, 0.72],
+                      "offset": [0, 75],
+                      "anchor_from": "center",
+                      "anchor_to": "center"
+                    }
+                  },
+                  {
+                    "hud_back@common.toggle": {
+                      "$toggle_name": "zerix_edit_hud_toggle",
+                      "$unchecked_control": "zerix.back_visual",
+                      "$checked_control": "zerix.back_visual",
+                      "$unchecked_hover_control": "zerix.back_hover",
+                      "$checked_hover_control": "zerix.back_hover",
+                      "$toggle_default_state": true,
+                      "size": [120, 30],
+                      "offset": [0, 108],
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "button_mappings": [
+                        {"from_button_id": "button.menu_select", "mapping_type": "pressed", "to_button_id": "button.menu_select"},
+                        {"from_button_id": "button.menu_ok", "mapping_type": "focused", "to_button_id": "button.menu_ok"}
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "settings_label": {
+                "type": "label",
+                "text": "SETTINGS",
+                "font_type": "smooth",
+                "font_size": "small",
+                "color": [1, 1, 1],
+                "offset": [0, -48],
+                "anchor_from": "center",
+                "anchor_to": "center"
+              }
+            },
+            {
+              "edit_label": {
+                "type": "label",
+                "text": "EDIT HUD",
+                "font_type": "smooth",
+                "font_size": "small",
+                "color": [1, 1, 1],
+                "offset": [0, 0],
+                "anchor_from": "center",
+                "anchor_to": "center"
+              }
+            },
+            {
+              "close_label": {
+                "type": "label",
+                "text": "ZERIX OPTIONS",
+                "font_type": "smooth",
+                "font_size": "extra_small",
+                "color": [0.58, 0.60, 0.65],
+                "offset": [0, 112],
+                "anchor_from": "center",
+                "anchor_to": "center"
+              }
             }
           ]
         }
       }
     ]
   },
-  "settings_button_visual": {
+  "menu_button_visual": {
     "type": "image",
     "texture": "textures/ui/Black",
-    "alpha": 0.94,
+    "alpha": 0.95,
     "size": ["100%", "100%"],
     "controls": [
       {
-        "settings_accent": {
+        "accent": {
           "type": "image",
           "texture": "textures/ui/Black",
-          "color": [1, 0.12, 0.25],
+          "color": [1, 0.10, 0.22],
           "size": [3, "100%"],
           "anchor_from": "left_middle",
           "anchor_to": "left_middle"
         }
-      },
-      {
-        "settings_label": {
-          "type": "label",
-          "text": "SETTINGS  >",
-          "font_type": "smooth",
-          "font_size": "small",
-          "color": [1, 1, 1],
-          "anchor_from": "center",
-          "anchor_to": "center"
-        }
       }
     ]
   },
-  "settings_button_hover@zerix.settings_button_visual": {"alpha": 1},
-  "back_button_visual": {
+  "menu_button_hover@zerix.menu_button_visual": {"alpha": 1},
+  "back_visual": {
     "type": "image",
     "texture": "textures/ui/Black",
     "alpha": 0.96,
     "size": ["100%", "100%"],
     "controls": [
       {
-        "back_accent": {
+        "accent": {
           "type": "image",
           "texture": "textures/ui/Black",
-          "color": [1, 0.12, 0.25],
+          "color": [1, 0.10, 0.22],
           "size": [3, "100%"],
           "anchor_from": "left_middle",
           "anchor_to": "left_middle"
         }
       },
       {
-        "back_label": {
+        "label": {
           "type": "label",
           "text": "< BACK",
           "font_type": "smooth",
@@ -368,5 +437,5 @@
       }
     ]
   },
-  "back_button_hover@zerix.back_button_visual": {"alpha": 1}
+  "back_hover@zerix.back_visual": {"alpha": 1}
 }
