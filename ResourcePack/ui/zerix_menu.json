@@ -59,8 +59,8 @@
                 "texture": "textures/ui/Black",
                 "alpha": 0.98,
                 "size": [
-                  390,
-                  310
+                  430,
+                  350
                 ],
                 "anchor_from": "center",
                 "anchor_to": "center",
@@ -86,7 +86,7 @@
                   {
                     "logo": {
                       "type": "label",
-                      "text": "ZERIX CLIENT  |  V2",
+                      "text": "ZERIX CLIENT  |  V3",
                       "font_type": "smooth",
                       "font_size": "large",
                       "color": [
@@ -96,7 +96,7 @@
                       ],
                       "offset": [
                         0,
-                        -132
+                        -150
                       ],
                       "anchor_from": "center",
                       "anchor_to": "center"
@@ -202,7 +202,7 @@
                             ],
                             "offset": [
                               0,
-                              -130
+                              -150
                             ],
                             "anchor_from": "center",
                             "anchor_to": "center"
@@ -211,7 +211,7 @@
                         {
                           "settings_desc": {
                             "type": "label",
-                            "text": "LIVE GAME SETTINGS ARE LIMITED IN RESOURCE PACKS",
+                            "text": "PERSONALIZE THE ZERIX INTERFACE",
                             "font_type": "smooth",
                             "font_size": "small",
                             "color": [
@@ -221,10 +221,39 @@
                             ],
                             "offset": [
                               0,
-                              -98
+                              -118
                             ],
                             "anchor_from": "center",
                             "anchor_to": "center"
+                          }
+                        },
+                        {
+                          "accent_preview": {
+                            "type": "image",
+                            "texture": "textures/ui/Black",
+                            "color": [
+                              1,
+                              0.08,
+                              0.2
+                            ],
+                            "size": [
+                              300,
+                              3
+                            ],
+                            "anchor_from": "center",
+                            "anchor_to": "center",
+                            "offset": [
+                              0,
+                              -94
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "view",
+                                "source_control_name": "zerix_accent_preview_state",
+                                "source_property_name": "#toggle_state",
+                                "target_property_name": "#visible"
+                              }
+                            ]
                           }
                         },
                         {
@@ -237,11 +266,47 @@
                             "anchor_to": "center",
                             "offset": [
                               0,
-                              -52
+                              -72
                             ],
                             "$button_text": "SHOW ZERIX BADGE PREVIEW",
                             "$toggle_name": "zerix_badge_preview",
                             "$toggle_view_binding_name": "zerix_badge_preview_state",
+                            "$toggle_default_state": true
+                          }
+                        },
+                        {
+                          "status_toggle@common_toggles.light_text_toggle": {
+                            "size": [
+                              300,
+                              30
+                            ],
+                            "anchor_from": "center",
+                            "anchor_to": "center",
+                            "offset": [
+                              0,
+                              -30
+                            ],
+                            "$button_text": "SHOW STATUS PREVIEW",
+                            "$toggle_name": "zerix_status_preview",
+                            "$toggle_view_binding_name": "zerix_status_preview_state",
+                            "$toggle_default_state": true
+                          }
+                        },
+                        {
+                          "accent_toggle@common_toggles.light_text_toggle": {
+                            "size": [
+                              300,
+                              30
+                            ],
+                            "anchor_from": "center",
+                            "anchor_to": "center",
+                            "offset": [
+                              0,
+                              12
+                            ],
+                            "$button_text": "RED ACCENT PREVIEW",
+                            "$toggle_name": "zerix_accent_preview",
+                            "$toggle_view_binding_name": "zerix_accent_preview_state",
                             "$toggle_default_state": true
                           }
                         },
@@ -258,7 +323,7 @@
                             ],
                             "offset": [
                               0,
-                              32
+                              112
                             ],
                             "anchor_from": "center",
                             "anchor_to": "center"
@@ -274,7 +339,7 @@
                             "anchor_to": "center",
                             "offset": [
                               0,
-                              122
+                              150
                             ],
                             "$button_text": "BACK",
                             "$toggle_name": "zerix_settings_open",
@@ -294,12 +359,39 @@
                             "anchor_to": "center",
                             "offset": [
                               0,
-                              -12
+                              40
                             ],
                             "bindings": [
                               {
                                 "binding_type": "view",
                                 "source_control_name": "zerix_badge_preview_state",
+                                "source_property_name": "#toggle_state",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "status_preview": {
+                            "type": "label",
+                            "text": "STATUS  /  READY",
+                            "font_type": "smooth",
+                            "font_size": "small",
+                            "color": [
+                              1,
+                              1,
+                              1
+                            ],
+                            "anchor_from": "center",
+                            "anchor_to": "center",
+                            "offset": [
+                              0,
+                              76
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "view",
+                                "source_control_name": "zerix_status_preview_state",
                                 "source_property_name": "#toggle_state",
                                 "target_property_name": "#visible"
                               }
@@ -321,7 +413,7 @@
                             "anchor_to": "center",
                             "offset": [
                               0,
-                              -12
+                              40
                             ],
                             "bindings": [
                               {
@@ -366,7 +458,7 @@
                             ],
                             "offset": [
                               0,
-                              -132
+                              -150
                             ],
                             "anchor_from": "center",
                             "anchor_to": "center"
@@ -375,7 +467,7 @@
                         {
                           "hud_desc": {
                             "type": "label",
-                            "text": "TOGGLE ELEMENTS IN THE PREVIEW BELOW",
+                            "text": "CHOOSE WHICH HUD PREVIEWS ARE VISIBLE",
                             "font_type": "smooth",
                             "font_size": "small",
                             "color": [
@@ -385,10 +477,27 @@
                             ],
                             "offset": [
                               0,
-                              -104
+                              -118
                             ],
                             "anchor_from": "center",
                             "anchor_to": "center"
+                          }
+                        },
+                        {
+                          "hud_preview_panel": {
+                            "type": "image",
+                            "texture": "textures/ui/Black",
+                            "alpha": 0.82,
+                            "size": [
+                              330,
+                              92
+                            ],
+                            "anchor_from": "center",
+                            "anchor_to": "center",
+                            "offset": [
+                              0,
+                              42
+                            ]
                           }
                         },
                         {
@@ -400,8 +509,8 @@
                             "anchor_from": "center",
                             "anchor_to": "center",
                             "offset": [
-                              -85,
-                              -66
+                              -82,
+                              -72
                             ],
                             "$button_text": "CPS",
                             "$toggle_name": "zerix_preview_cps",
@@ -418,8 +527,8 @@
                             "anchor_from": "center",
                             "anchor_to": "center",
                             "offset": [
-                              85,
-                              -66
+                              82,
+                              -72
                             ],
                             "$button_text": "FPS",
                             "$toggle_name": "zerix_preview_fps",
@@ -436,8 +545,8 @@
                             "anchor_from": "center",
                             "anchor_to": "center",
                             "offset": [
-                              -85,
-                              -30
+                              -82,
+                              -34
                             ],
                             "$button_text": "KEYSTROKES",
                             "$toggle_name": "zerix_preview_keys",
@@ -454,8 +563,8 @@
                             "anchor_from": "center",
                             "anchor_to": "center",
                             "offset": [
-                              85,
-                              -30
+                              82,
+                              -34
                             ],
                             "$button_text": "PING",
                             "$toggle_name": "zerix_preview_ping",
@@ -466,7 +575,7 @@
                         {
                           "hud_note": {
                             "type": "label",
-                            "text": "PREVIEW ONLY — LIVE STATS / DRAGGING NEED GAME CODE",
+                            "text": "VISUAL PREVIEW ONLY — NO LIVE GAME DATA OR FREE DRAG",
                             "font_type": "smooth",
                             "font_size": "extra_small",
                             "color": [
@@ -476,7 +585,7 @@
                             ],
                             "offset": [
                               0,
-                              78
+                              112
                             ],
                             "anchor_from": "center",
                             "anchor_to": "center"
@@ -492,7 +601,7 @@
                             "anchor_to": "center",
                             "offset": [
                               0,
-                              125
+                              150
                             ],
                             "$button_text": "BACK",
                             "$toggle_name": "zerix_edit_hud_open",
@@ -511,8 +620,8 @@
                               1
                             ],
                             "offset": [
-                              -90,
-                              10
+                              -95,
+                              24
                             ],
                             "anchor_from": "center",
                             "anchor_to": "center",
@@ -538,8 +647,8 @@
                               1
                             ],
                             "offset": [
-                              90,
-                              10
+                              95,
+                              24
                             ],
                             "anchor_from": "center",
                             "anchor_to": "center",
@@ -565,8 +674,8 @@
                               1
                             ],
                             "offset": [
-                              -90,
-                              42
+                              -95,
+                              60
                             ],
                             "anchor_from": "center",
                             "anchor_to": "center",
@@ -592,8 +701,8 @@
                               1
                             ],
                             "offset": [
-                              90,
-                              42
+                              95,
+                              60
                             ],
                             "anchor_from": "center",
                             "anchor_to": "center",
