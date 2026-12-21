@@ -1,12 +1,14 @@
-# Compatibility matrix
+# Compatibility — standalone Resource Pack
 
-| Bedrock version | Pack import | Menu/forms | Live movement keys |
-|---|---|---|---|
-| 1.21.50 | Targeted; validate in-game | Uses stable Script API baseline | Graceful fallback; InputInfo is not part of server API 1.16.0 |
-| 1.21.60+ | Targeted; validate per release | Uses stable Script API baseline | Attempts Player.inputInfo movement vector when exposed |
+| Bedrock version | Pack format | UI compatibility |
+|---|---|---|
+| 1.21.50 | Resource Pack manifest v2 | JSON UI override included; verify in-game |
+| 1.21.60+ | Resource Pack manifest v2 | Verify after each game update because vanilla UI internals can change |
 
-The pack requests `@minecraft/server` 1.16.0 (the documented 1.21.50 baseline) and `@minecraft/server-ui` 1.3.0. Newer compatible game versions may provide additive APIs, but the project does not claim universal compatibility with every future Bedrock release.
+The standalone build contains only the Resource Pack module. It does not request @minecraft/server or @minecraft/server-ui and does not include a Behavior Pack.
 
-## Known platform boundaries
+## Platform boundaries
 
-A Bedrock Script API add-on runs in the world scripting environment. It cannot freely inject a persistent button into the game's native main/pause menus, read raw operating-system touch events, or set global client rendering controls such as brightness and motion blur. Those features need client UI/resource mechanisms and must be validated separately.
+Resource Packs can provide textures, sounds, fonts, and supported JSON UI definitions. They cannot execute JavaScript, read live player input, measure runtime FPS/CPS, or provide arbitrary script-driven settings forms. The ZERIX HUD badge is a UI customization and must be tested in the target Bedrock version.
+
+The project intentionally does not claim that script-only features from the former prototype work in a Resource Pack.
