@@ -1,12 +1,12 @@
 {
   "format_version": 2,
   "header": {
-    "name": "ZERIX CLIENT V2",
-    "description": "ZERIX Bedrock Resource Pack — interactive menu and HUD preview controls",
+    "name": "ZERIX CLIENT V3",
+    "description": "ZERIX Bedrock Resource Pack — redesigned settings and HUD preview interface",
     "uuid": "a1f4a7a8-8f4b-4f15-9d2d-8b7f5ef2e9a2",
     "version": [
       0,
-      3,
+      4,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "4a3e3b73-7f42-4ef5-9a5c-6a0bb1a44c8d",
       "version": [
         0,
-        3,
+        4,
         0
       ]
     }
