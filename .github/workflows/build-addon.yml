@@ -40,7 +40,28 @@ jobs:
           defs = json.loads((rp / "ui/_ui_defs.json").read_text())
           for ui in defs["ui_defs"]:
               assert (rp / ui).is_file(), f"Missing UI file: {ui}"
-          print("Resource manifest and all JSON/UI definitions validated.")
+
+          pause = json.loads((rp / "ui/pause_screen.json").read_text())
+          assert "pause_screen_content" in pause, "Pause screen injection target is missing"
+          mods = pause["pause_screen_content"].get("modifications", [])
+          assert any(
+              m.get("array_name") == "controls"
+              and m.get("operation") == "insert_back"
+              and "zerix_options_entry@zerix.pause_entry" in m.get("value", {})
+              for m in mods
+          ), "ZERIX entry is not injected into pause_screen_content"
+
+          menu = json.loads((rp / "ui/zerix_menu.json").read_text())
+          entry = menu["pause_entry"]
+          assert any("entry_toggle@common_toggles.light_text_toggle" in c for c in entry["controls"]), "Missing working menu toggle"
+          root = entry["controls"][1]["menu_root"]
+          assert any(b.get("source_control_name") == "zerix_menu_open_state" for b in root.get("bindings", [])), "Menu open-state binding missing"
+          serialized = json.dumps(menu)
+          for state in ["zerix_settings_open_state", "zerix_edit_hud_open_state",
+                        "zerix_preview_cps_state", "zerix_preview_fps_state",
+                        "zerix_preview_keys_state", "zerix_preview_ping_state"]:
+              assert state in serialized, f"Missing UI state binding: {state}"
+          print("Resource manifest, pause injection, menu bindings, and UI definitions validated.")
           PY
       - name: Package .mcpack
         run: |
