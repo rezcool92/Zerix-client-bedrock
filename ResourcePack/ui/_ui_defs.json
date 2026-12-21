@@ -1,6 +1,8 @@
 {
   "ui_defs": [
     "ui/zerix_hud.json",
-    "ui/hud_screen.json"
+    "ui/hud_screen.json",
+    "ui/zerix_menu.json",
+    "ui/pause_screen.json"
   ]
 }
