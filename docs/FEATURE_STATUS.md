@@ -1,20 +1,21 @@
-# Feature status — standalone Resource Pack
+# Feature status — ZERIX Bedrock Add-On
 
 | Feature | State | Notes |
 |---|---|---|
-| Single .mcpack install | Implemented in build pipeline | Resource Pack only |
-| ZERIX HUD brand badge | Implemented as JSON UI | Requires in-game verification on target version |
-| SETTINGS screen | Not available | Needs executable logic; Resource Packs cannot run scripts |
-| EDIT HUD | Not available | Needs executable logic |
-| GRAPHICS controls | Not available | Pack can replace supported visual assets, not expose script settings |
-| Keyboard Mini / live WASD | Not available | Requires live input access |
-| CPS | Not available | No Resource Pack API for click counting |
-| Live FPS | Not available | No Resource Pack API for performance measurement |
-| Brightness / Motion Blur toggles | Not available | Not exposed as Resource Pack controls |
-| Crosshair replacement | Possible future asset work | Requires a custom texture asset |
+| Single-file install | Implemented | One .mcaddon contains both packs |
+| Settings menu | Implemented | ActionForm/ModalForm UI |
+| Edit HUD menu | Implemented | Toggles supported action-bar modules |
+| Coordinates | Implemented | Live player coordinates |
+| In-game clock | Implemented | World time |
+| Interaction counter | Partial | Counts block/entity interaction events; not true CPS |
+| Graphics theme | Implemented | Changes ZERIX menu preset only |
+| Live FPS | Not available | Stable Script API does not expose reliable client FPS |
+| Raw WASD keys | Not available | Raw physical key states are not exposed |
+| Brightness / Motion Blur | Not available | No supported global controls in this add-on |
+| Drag-and-drop HUD positioning | Not available | Action bar position is fixed by Minecraft |
 
-## Scope
+## Open menu
 
-The previous Behavior Pack prototype has been removed from the standalone build. This repository now packages only ResourcePack/ into ZERIX-CLIENT.mcpack.
+Type `!zerix` in chat, or use `/scriptevent zerix:open` with cheats enabled.
 
-The UI badge is a minimal JSON UI modification and must be tested in Minecraft Bedrock 1.21.50+; UI internals can change between game versions.
+Settings are stored per player. Test on the exact Bedrock release before distribution.
