@@ -1,11 +1,10 @@
-name: Build and validate ZERIX Bedrock Add-on
+name: Build and validate ZERIX Resource Pack
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "BehaviorPack/**"
       - "ResourcePack/**"
       - "docs/**"
       - "README.md"
@@ -18,41 +17,39 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate manifests and pack pairing
+      - name: Validate Resource Pack manifest and UI JSON
         run: |
           python - <<'PY'
-          import json, pathlib
-          bp = json.loads(pathlib.Path("BehaviorPack/manifest.json").read_text())
-          rp = json.loads(pathlib.Path("ResourcePack/manifest.json").read_text())
-          assert bp["header"]["min_engine_version"] == [1, 21, 50]
-          assert rp["header"]["min_engine_version"] == [1, 21, 50]
-          deps = bp["dependencies"]
-          assert any(d.get("module_name") == "@minecraft/server" and d.get("version") == "1.16.0" for d in deps)
-          assert any(d.get("module_name") == "@minecraft/server-ui" and d.get("version") == "1.3.0" for d in deps)
-          assert any(d.get("uuid") == rp["header"]["uuid"] and d.get("version") == rp["header"]["version"] for d in deps)
-          assert pathlib.Path("BehaviorPack/scripts/main.js").is_file()
-          assert pathlib.Path("BehaviorPack/scripts/main.js").stat().st_size > 1000
-          print("Manifest and pack dependency validation passed.")
+          import json
+          import pathlib
+
+          root = pathlib.Path("ResourcePack")
+          manifest = json.loads((root / "manifest.json").read_text())
+          assert manifest["format_version"] == 2
+          assert manifest["header"]["min_engine_version"] >= [1, 21, 50]
+          assert any(module.get("type") == "resources" for module in manifest["modules"])
+          assert not any(module.get("type") == "script" for module in manifest["modules"])
+          ui_files = sorted((root / "ui").glob("*.json"))
+          assert ui_files, "No JSON UI files found"
+          for path in ui_files:
+              json.loads(path.read_text())
+          defs = json.loads((root / "ui/_ui_defs.json").read_text())
+          for ui_path in defs["ui_defs"]:
+              assert (root / ui_path).is_file(), f"Missing UI file: {ui_path}"
+          print(f"Validated manifest and {len(ui_files)} UI JSON files.")
           PY
 
-      - name: Validate JavaScript syntax
-        run: node --input-type=module --check < BehaviorPack/scripts/main.js
-
-      - name: Package MCPACK files and MCADDON
+      - name: Package standalone MCPACK
         run: |
           set -euo pipefail
-          mkdir -p dist/staging
-          (cd BehaviorPack && zip -qr ../dist/staging/ZERIX-Behavior.mcpack .)
-          (cd ResourcePack && zip -qr ../dist/staging/ZERIX-Resources.mcpack .)
-          (cd dist/staging && zip -q ../ZERIX-CLIENT-BEDROCK.mcaddon ZERIX-Behavior.mcpack ZERIX-Resources.mcpack)
-          unzip -t dist/staging/ZERIX-Behavior.mcpack
-          unzip -t dist/staging/ZERIX-Resources.mcpack
-          unzip -t dist/ZERIX-CLIENT-BEDROCK.mcaddon
-          ls -lh dist/ZERIX-CLIENT-BEDROCK.mcaddon
+          mkdir -p dist
+          (cd ResourcePack && zip -qr ../dist/ZERIX-CLIENT.mcpack .)
+          unzip -t dist/ZERIX-CLIENT.mcpack
+          ls -lh dist/ZERIX-CLIENT.mcpack
 
-      - name: Upload installable add-on
+      - name: Upload installable Resource Pack
         uses: actions/upload-artifact@v4
         with:
-          name: ZERIX-CLIENT-BEDROCK
-          path: dist/ZERIX-CLIENT-BEDROCK.mcaddon
+          name: ZERIX-CLIENT-MCPACK
+          path: dist/ZERIX-CLIENT.mcpack
           if-no-files-found: error
