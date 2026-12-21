@@ -1,0 +1,34 @@
+{
+  "namespace": "zerix",
+  "status_badge": {
+    "type": "panel",
+    "size": [78, 20],
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [-10, 10],
+    "layer": 90,
+    "alpha": 0.82,
+    "controls": [
+      {
+        "background": {
+          "type": "image",
+          "texture": "textures/ui/Black",
+          "alpha": 0.72,
+          "size": ["100%", "100%"]
+        }
+      },
+      {
+        "brand": {
+          "type": "label",
+          "text": "ZERIX",
+          "font_type": "smooth",
+          "font_size": "small",
+          "color": [1.0, 0.14, 0.27],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 1
+        }
+      }
+    ]
+  }
+}
