@@ -42,7 +42,7 @@ jobs:
 
       - name: Check JavaScript syntax
         run: |
-          node --check BehaviorPack/scripts/main.js
+          node --input-type=module --check < BehaviorPack/scripts/main.js
 
       - name: Package .mcaddon
         run: |
