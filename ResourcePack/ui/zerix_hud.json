@@ -2,10 +2,16 @@
   "namespace": "zerix",
   "status_badge": {
     "type": "panel",
-    "size": [78, 20],
+    "size": [
+      78,
+      20
+    ],
     "anchor_from": "top_right",
     "anchor_to": "top_right",
-    "offset": [-10, 10],
+    "offset": [
+      -10,
+      10
+    ],
     "layer": 90,
     "alpha": 0.82,
     "controls": [
@@ -14,7 +20,10 @@
           "type": "image",
           "texture": "textures/ui/Black",
           "alpha": 0.72,
-          "size": ["100%", "100%"]
+          "size": [
+            "100%",
+            "100%"
+          ]
         }
       },
       {
@@ -23,11 +32,66 @@
           "text": "ZERIX",
           "font_type": "smooth",
           "font_size": "small",
-          "color": [1.0, 0.14, 0.27],
+          "color": [
+            1,
+            0.14,
+            0.27
+          ],
           "anchor_from": "center",
           "anchor_to": "center",
           "layer": 1
         }
+      }
+    ]
+  },
+  "player_coordinates": {
+    "type": "image",
+    "size": [
+      170,
+      22
+    ],
+    "texture": "textures/ui/Black",
+    "alpha": 0.62,
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [
+      10,
+      36
+    ],
+    "layer": 90,
+    "controls": [
+      {
+        "coordinates_text": {
+          "type": "label",
+          "text": "#text",
+          "font_type": "smooth",
+          "font_size": "small",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "shadow": true,
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#player_position_text",
+              "binding_name_override": "#text",
+              "binding_condition": "always_when_visible",
+              "binding_type": "global"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_name": "#player_position_visible",
+        "binding_name_override": "#visible",
+        "binding_condition": "always",
+        "binding_type": "global"
       }
     ]
   }
