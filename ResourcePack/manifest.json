@@ -1,12 +1,12 @@
 {
   "format_version": 2,
   "header": {
-    "name": "ZERIX 2822",
-    "description": "ZERIX Bedrock Resource Pack — connected UI artwork and generated pack icon",
+    "name": "onyx_aparat100 nfr",
+    "description": "ONYX APARAT100 NFR — red border, green accents, custom wool and UI textures",
     "uuid": "a1f4a7a8-8f4b-4f15-9d2d-8b7f5ef2e9a2",
     "version": [
+      1,
       0,
-      5,
       0
     ],
     "min_engine_version": [
@@ -20,8 +20,8 @@
       "type": "resources",
       "uuid": "4a3e3b73-7f42-4ef5-9a5c-6a0bb1a44c8d",
       "version": [
+        1,
         0,
-        5,
         0
       ]
     }
