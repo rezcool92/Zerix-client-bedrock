@@ -1,0 +1,81 @@
+name: Build onyx_aparat100 nfr (Bedrock 1.21.50)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "OnyxPack/**"
+      - ".github/workflows/build-onyx-pack.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Render SVG assets to Bedrock PNG textures
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet cairosvg
+          python - <<'PY'
+          from pathlib import Path
+          import cairosvg
+          root = Path("OnyxPack")
+          for src in root.rglob("*.svg"):
+              dst = src.with_suffix(".png")
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              if src.name == "pack_icon.svg":
+                  size = (256, 256)
+              elif src.name == "selected_slot.svg":
+                  size = (64, 64)
+              else:
+                  size = (16, 16)
+              cairosvg.svg2png(url=str(src), write_to=str(dst), output_width=size[0], output_height=size[1])
+              print(f"{src} -> {dst} ({size[0]}x{size[1]})")
+          PY
+
+      - name: Validate Bedrock resource pack
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("OnyxPack")
+          manifest = json.loads((root / "manifest.json").read_text())
+          assert manifest["format_version"] == 2
+          assert manifest["header"]["name"] == "onyx_aparat100 nfr"
+          assert manifest["header"]["min_engine_version"] == [1, 21, 50]
+          assert len(manifest["modules"]) == 1 and manifest["modules"][0]["type"] == "resources"
+          terrain = json.loads((root / "textures/terrain_texture.json").read_text())
+          expected = {
+            "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
+            "silver", "cyan", "purple", "blue", "brown", "green", "red", "black"
+          }
+          assert set(terrain["texture_data"]) == {f"wool_colored_{c}" for c in expected}
+          for color in expected:
+              png = root / f"textures/blocks/wool_colored_{color}.png"
+              assert png.is_file(), f"Missing rendered wool texture: {png}"
+          assert (root / "pack_icon.png").is_file()
+          assert (root / "textures/ui/selected_slot.png").is_file()
+          print("Manifest, 16 wool atlas entries, rendered PNGs and icon validated.")
+          PY
+
+      - name: Package mcpack
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          (cd OnyxPack && zip -qr ../dist/onyx_aparat100-nfr.mcpack .)
+          unzip -t dist/onyx_aparat100-nfr.mcpack
+          ls -lh dist/onyx_aparat100-nfr.mcpack
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: onyx_aparat100-nfr-mcpack
+          path: dist/onyx_aparat100-nfr.mcpack
+          if-no-files-found: error
