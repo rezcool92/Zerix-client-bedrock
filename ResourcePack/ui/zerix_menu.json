@@ -56,7 +56,7 @@
             {
               "window": {
                 "type": "image",
-                "texture": "textures/ui/Black",
+                "texture": "textures/ui/zerix/menu_background",
                 "alpha": 0.98,
                 "size": [
                   430,
@@ -85,21 +85,19 @@
                   },
                   {
                     "logo": {
-                      "type": "label",
-                      "text": "ZERIX CLIENT  |  V3",
-                      "font_type": "smooth",
-                      "font_size": "large",
-                      "color": [
-                        1,
-                        0.14,
-                        0.28
-                      ],
-                      "offset": [
-                        0,
-                        -150
+                      "type": "image",
+                      "texture": "textures/ui/zerix/zerix_logo",
+                      "size": [
+                        260,
+                        75
                       ],
                       "anchor_from": "center",
-                      "anchor_to": "center"
+                      "anchor_to": "center",
+                      "offset": [
+                        0,
+                        -145
+                      ],
+                      "layer": 2
                     }
                   },
                   {
@@ -366,6 +364,40 @@
                           }
                         }
                       ]
+                    }
+                  },
+                  {
+                    "settings_icon": {
+                      "type": "image",
+                      "texture": "textures/ui/zerix/settings",
+                      "size": [
+                        28,
+                        28
+                      ],
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "offset": [
+                        -145,
+                        -66
+                      ],
+                      "layer": 2
+                    }
+                  },
+                  {
+                    "edit_hud_icon": {
+                      "type": "image",
+                      "texture": "textures/ui/zerix/edit_hud",
+                      "size": [
+                        28,
+                        28
+                      ],
+                      "anchor_from": "center",
+                      "anchor_to": "center",
+                      "offset": [
+                        -145,
+                        -16
+                      ],
+                      "layer": 2
                     }
                   },
                   {
