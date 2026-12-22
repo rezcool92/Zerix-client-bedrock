@@ -15,6 +15,13 @@
         "value": {
           "zerix_coordinates@zerix.player_coordinates": {}
         }
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": {
+          "zerix_mini_keyboard@zerix.mini_keyboard": {}
+        }
       }
     ]
   }
