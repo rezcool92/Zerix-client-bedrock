@@ -1,4 +1,4 @@
-name: Build ZERIX Client Resource Pack
+name: Build ONYX APARAT100 NFR Resource Pack
 
 on:
   workflow_dispatch:
@@ -16,27 +16,28 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Render SVG assets to PNG textures
+      - name: Render SVG textures to PNG
         run: |
           python -m pip install --quiet cairosvg
           python - <<'PY'
           import pathlib, cairosvg
-          root = pathlib.Path("ResourcePack/textures/ui/zerix")
-          for source in root.glob("*.svg"):
+          root = pathlib.Path("ResourcePack")
+          for source in root.rglob("*.svg"):
               target = source.with_suffix(".png")
-              width = 1280 if source.stem == "menu_background" else (900 if source.stem == "zerix_logo" else 128)
-              height = 720 if source.stem == "menu_background" else (260 if source.stem == "zerix_logo" else 128)
+              if source.stem == "menu_background":
+                  width, height = 1280, 720
+              elif source.stem == "zerix_logo":
+                  width, height = 900, 260
+              elif source.stem == "hotbar_selection":
+                  width, height = 64, 64
+              else:
+                  width, height = 128, 128
+              target.parent.mkdir(parents=True, exist_ok=True)
               cairosvg.svg2png(url=str(source), write_to=str(target), output_width=width, output_height=height)
               print(f"Rendered {target}")
-          # Bedrock requires a square 256x256 pack icon at the pack root.
-          cairosvg.svg2png(
-              url=str(root / "zerix_logo.svg"),
-              write_to="ResourcePack/pack_icon.png",
-              output_width=256,
-              output_height=256,
-          )
-          print("Rendered ResourcePack/pack_icon.png")
-          PY
+          logo = root / "textures/ui/zerix/zerix_logo.svg"
+          cairosvg.svg2png(url=str(logo), write_to=str(root / "pack_icon.png"), output_width=256, output_height=256)
+          print("Rendered pack_icon.png")
 
       - name: Validate Resource Pack
         run: |
@@ -44,44 +45,38 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-
           root = Path("ResourcePack")
           manifest = json.loads((root / "manifest.json").read_text())
           assert manifest["format_version"] == 2
+          assert manifest["header"]["name"] == "onyx_aparat100 nfr"
           assert len(manifest["modules"]) == 1
           assert manifest["modules"][0]["type"] == "resources"
-
           for path in root.rglob("*.json"):
               json.loads(path.read_text())
-
           defs = json.loads((root / "ui/_ui_defs.json").read_text())
           for ui in defs["ui_defs"]:
               assert (root / ui).is_file(), f"Missing UI file: {ui}"
-
           pause = json.loads((root / "ui/pause_screen.json").read_text())
           assert "pause_screen_content" in pause
           modifications = pause["pause_screen_content"].get("modifications", [])
-          assert any(
-              item.get("array_name") == "controls"
-              and item.get("operation") == "insert_back"
-              and "zerix_options_entry@zerix.pause_entry" in item.get("value", {})
-              for item in modifications
-          )
-          assert (root / "ui/zerix_menu.json").is_file()
-          print("Resource Pack manifest, JSON, UI definitions, and pause-menu injection validated.")
+          assert any(item.get("array_name") == "controls" and item.get("operation") == "insert_back" and "zerix_options_entry@zerix.pause_entry" in item.get("value", {}) for item in modifications)
+          terrain = json.loads((root / "textures/terrain_texture.json").read_text())
+          assert len(terrain["texture_data"]) == 16
+          assert (root / "textures/ui/hotbar_selection.png").is_file()
+          print("ONYX resource pack JSON, UI, wool atlas definitions and selection texture validated.")
           PY
 
       - name: Package Resource Pack
         run: |
           set -euo pipefail
           mkdir -p dist
-          (cd ResourcePack && zip -qr ../dist/ZERIX-CLIENT.mcpack .)
-          unzip -t dist/ZERIX-CLIENT.mcpack
-          ls -lh dist/ZERIX-CLIENT.mcpack
+          (cd ResourcePack && zip -qr ../dist/ONYX-APARAT100-NFR.mcpack .)
+          unzip -t dist/ONYX-APARAT100-NFR.mcpack
+          ls -lh dist/ONYX-APARAT100-NFR.mcpack
 
-      - name: Upload ZERIX Resource Pack
+      - name: Upload ONYX Resource Pack
         uses: actions/upload-artifact@v4
         with:
-          name: ZERIX-CLIENT-MCPACK
-          path: dist/ZERIX-CLIENT.mcpack
+          name: ONYX-APARAT100-NFR-MCPACK
+          path: dist/ONYX-APARAT100-NFR.mcpack
           if-no-files-found: error
