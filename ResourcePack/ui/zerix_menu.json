@@ -349,8 +349,7 @@
                           }
                         },
                         {
-                          "settings_back": {
-                            "type": "input_panel",
+                          "settings_back@common_toggles.light_text_toggle": {
                             "size": [
                               130,
                               30
@@ -361,19 +360,9 @@
                               0,
                               150
                             ],
-                            "controls": [
-                              {
-                                "button@common_toggles.light_text_toggle": {
-                                  "size": [
-                                    "100%",
-                                    "100%"
-                                  ],
-                                  "$button_text": "BACK",
-                                  "$toggle_name": "zerix_settings_open",
-                                  "$toggle_view_binding_name": "zerix_settings_open_state"
-                                }
-                              }
-                            ]
+                            "$button_text": "BACK",
+                            "$toggle_name": "zerix_settings_open",
+                            "$toggle_view_binding_name": "zerix_settings_open_state"
                           }
                         }
                       ]
