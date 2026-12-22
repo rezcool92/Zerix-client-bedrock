@@ -6,7 +6,7 @@
 | Pause-screen ZERIX entry | UI prototype | Injected through JSON UI modification; requires in-game verification |
 | ZERIX menu panel | UI prototype | Red/black panel layout |
 | Settings navigation | UI prototype | Settings and Back controls are present; runtime behavior needs Minecraft testing |
-| Mini Keyboard | Static preview | No live physical-key state access |
+| Mini Keyboard | Static HUD artwork added | White outlined WASD keycaps; visual only, no live physical-key state access |
 | CPS / FPS / Ping | Placeholder previews | Resource Pack cannot read reliable live measurements |
 | Crosshair | Menu preview only | No in-game reticle replacement in this build |
 | Brightness | Not controllable | Use Minecraft video settings |
