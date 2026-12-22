@@ -28,6 +28,14 @@ jobs:
               height = 720 if source.stem == "menu_background" else (260 if source.stem == "zerix_logo" else 128)
               cairosvg.svg2png(url=str(source), write_to=str(target), output_width=width, output_height=height)
               print(f"Rendered {target}")
+          # Bedrock requires a square 256x256 pack icon at the pack root.
+          cairosvg.svg2png(
+              url=str(root / "zerix_logo.svg"),
+              write_to="ResourcePack/pack_icon.png",
+              output_width=256,
+              output_height=256,
+          )
+          print("Rendered ResourcePack/pack_icon.png")
           PY
 
       - name: Validate Resource Pack
