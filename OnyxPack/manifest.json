@@ -1,0 +1,15 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "onyx_aparat100 nfr",
+    "description": "ONYX Bedrock PvP Resource Pack — red frame, green accents and custom wool textures",
+    "uuid": "3c5b9a21-9f64-4b70-8d31-6b4c8f2a1107",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 50]
+  },
+  "modules": [{
+    "type": "resources",
+    "uuid": "d72e6f14-4b3a-4e87-9d21-6a5c0f8b3372",
+    "version": [1, 0, 0]
+  }]
+}
