@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <g fill="none" stroke="#ffffff" stroke-width="2.5">
+    <rect x="46" y="5" width="36" height="38" rx="7"/>
+    <rect x="5" y="51" width="36" height="38" rx="7"/>
+    <rect x="46" y="51" width="36" height="38" rx="7"/>
+    <rect x="87" y="51" width="36" height="38" rx="7"/>
+  </g>
+  <g fill="#ffffff" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <text x="64" y="24">W</text>
+    <text x="23" y="70">A</text>
+    <text x="64" y="70">S</text>
+    <text x="105" y="70">D</text>
+  </g>
+</svg>
