@@ -1,5 +1,7 @@
 # ZERIX CLIENT — Bedrock Resource Pack
 
+![ZERIX CLIENT cover](docs/zerix-cover.svg)
+
 ZERIX CLIENT is distributed as **one Minecraft Bedrock Resource Pack** (`.mcpack`).
 
 ## Included
