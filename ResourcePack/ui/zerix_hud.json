@@ -94,5 +94,21 @@
         "binding_type": "global"
       }
     ]
+  },
+  "mini_keyboard": {
+    "type": "image",
+    "texture": "textures/ui/zerix/mini_keyboard",
+    "size": [
+      96,
+      96
+    ],
+    "anchor_from": "bottom_left",
+    "anchor_to": "bottom_left",
+    "offset": [
+      14,
+      -14
+    ],
+    "layer": 90,
+    "alpha": 1
   }
 }
