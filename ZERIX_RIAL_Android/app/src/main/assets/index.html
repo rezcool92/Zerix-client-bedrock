@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090b0d">
+<title>ZERIX RIAL</title>
+<style>
+:root{--bg:#090b0d;--panel:#12171a;--panel2:#171f20;--red:#ff3548;--green:#41e58a;--muted:#91a09a;--line:#273331}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#19352a 0,transparent 36%),var(--bg);color:#f4fff8;font-family:Tahoma,Arial,sans-serif}
+header{padding:25px 20px 14px;display:flex;justify-content:space-between;align-items:center}h1{font-size:22px;margin:0;letter-spacing:1px}h1 b{color:var(--red)}h1 span{color:var(--green)}.tag{font-size:10px;color:var(--green);border:1px solid #276b4a;border-radius:20px;padding:6px 9px}
+main{padding:8px 16px 34px;max-width:620px;margin:auto}.balance{background:linear-gradient(130deg,#1b2824,#111719 70%);border:1px solid #315344;border-radius:20px;padding:20px;margin:8px 0 16px;position:relative;overflow:hidden}.balance:after{content:"Z";position:absolute;left:15px;top:-28px;font-size:150px;color:#ffffff08;font-weight:bold}.muted{color:var(--muted);font-size:12px}.amount{font-size:34px;font-weight:800;margin:10px 0 4px;color:var(--green);direction:ltr;text-align:right}.unit{font-size:12px;color:#c5d4cb}.row{display:flex;gap:10px}.stat{flex:1;background:#0d1214;border:1px solid var(--line);border-radius:13px;padding:11px;margin-top:14px}.stat strong{display:block;font-size:17px;margin-top:5px}.section-title{font-size:15px;margin:22px 2px 10px}.miners{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.miner{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px 8px;text-align:center}.orb{width:34px;height:34px;margin:0 auto 8px;border-radius:50%;background:#173d2b;border:1px solid #2c8052;display:grid;place-items:center;color:var(--green);font-weight:bold}.miner strong{font-size:12px;display:block}.miner small{color:var(--muted);font-size:10px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:12px;padding:13px;font-weight:bold;font-size:13px;background:var(--green);color:#07120c}.btn.secondary{background:#202a29;color:#eafff2;border:1px solid #344640}.btn.red{background:#321a20;color:#ff7b88;border:1px solid #6b2b37}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin-top:10px}.input{width:100%;padding:12px;border-radius:10px;border:1px solid #34423e;background:#090e10;color:white;margin:7px 0 10px;font-size:14px;outline:none}.log{font-size:12px;color:#b8c8bf;padding:10px 0;border-bottom:1px solid #202a28}.log:last-child{border:0}.log b{color:var(--green)}.note{font-size:10px;line-height:1.8;color:#8e9b94;margin:18px 3px 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#dfffea;color:#07120c;padding:11px 16px;border-radius:12px;font-size:12px;display:none;box-shadow:0 6px 30px #0008}
+</style>
+</head>
+<body>
+<header><h1><b>ZERIX</b> <span>RIAL</span></h1><div class="tag">شبکه آزمایشی محلی</div></header>
+<main>
+<section class="balance">
+<div class="muted">موجودی کیف پول آزمایشی</div><div class="amount" id="balance">0</div><div class="unit">ZRX • واحد مجازی بدون ارزش واقعی</div>
+<div class="row"><div class="stat"><div class="muted">بلاک‌های استخراج‌شده</div><strong id="blocks">0</strong></div><div class="stat"><div class="muted">وضعیت شبکه</div><strong style="color:var(--green)">LOCAL</strong></div></div>
+</section>
+<div class="section-title">ماینرهای مجازی</div>
+<section class="miners">
+<div class="miner"><div class="orb">01</div><strong>MINER-01</strong><small id="m1">آماده</small></div>
+<div class="miner"><div class="orb">02</div><strong>MINER-02</strong><small id="m2">آماده</small></div>
+<div class="miner"><div class="orb">03</div><strong>MINER-03</strong><small id="m3">آماده</small></div>
+</section>
+<div class="section-title">کنترل شبکه</div>
+<div class="actions"><button class="btn" onclick="mine()">استخراج بلاک +۱۰۰ ZRX</button><button class="btn secondary" onclick="verify()">بررسی زنجیره</button></div>
+<div class="section-title">انتقال داخلی آزمایشی</div>
+<section class="panel">
+<div class="muted">شناسه کیف پول مقصد (در همین دستگاه)</div><input class="input" id="to" placeholder="مثلاً ZRX-USER-02" maxlength="24">
+<div class="muted">مقدار ZRX</div><input class="input" id="value" type="number" min="1" placeholder="مقدار">
+<button class="btn secondary" style="width:100%" onclick="transfer()">ثبت انتقال نمایشی</button>
+</section>
+<div class="section-title">تاریخچه شبکه</div><section class="panel" id="history"><div class="log">شبکه محلی آماده است.</div></section>
+<p class="note">این برنامه فقط یک شبیه‌ساز آموزشی است. موجودی و انتقال‌ها فقط روی همین دستگاه ذخیره می‌شوند؛ به بانک، کارت، حساب واقعی یا شبکه عمومی متصل نیستند و قابل برداشت یا تبدیل به پول واقعی نیستند.</p>
+<button class="btn red" style="width:100%;margin-top:12px" onclick="resetAll()">بازنشانی داده‌های آزمایشی</button>
+</main><div class="toast" id="toast"></div>
+<script>
+const KEY='zerix_rial_v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||{balance:0,blocks:0,history:[]};
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function fmt(n){return Number(n).toLocaleString('en-US')}
+function render(){document.getElementById('balance').textContent=fmt(state.balance);document.getElementById('blocks').textContent=fmt(state.blocks);let h=document.getElementById('history');h.innerHTML=state.history.length?state.history.slice(0,12).map(x=>'<div class="log">'+x+'</div>').join(''):'<div class="log">هنوز تراکنشی ثبت نشده است.</div>'}
+function log(s){state.history.unshift(s);state.history=state.history.slice(0,30)}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',1900)}
+function mine(){let ids=['m1','m2','m3'];ids.forEach((id,i)=>document.getElementById(id).textContent='در حال پردازش…');setTimeout(()=>{let winner=Math.floor(Math.random()*3);ids.forEach((id,i)=>document.getElementById(id).textContent=i===winner?'بلاک پیدا شد':'آماده');state.balance+=100;state.blocks++;log('<b>BLOCK #'+state.blocks+'</b> — پاداش 100 ZRX به کیف پول آزمایشی اضافه شد.');save();toast('بلاک آزمایشی ثبت شد!')},650)}
+function verify(){let ok=state.blocks>=0&&state.balance>=0;toast(ok?'ساختار دفترکل محلی معتبر است.':'خطا در داده‌های محلی')}
+function transfer(){let to=document.getElementById('to').value.trim(),v=Math.floor(Number(document.getElementById('value').value));if(!to||to.length<3||!Number.isFinite(v)||v<1){toast('شناسه و مقدار معتبر وارد کن');return}if(v>state.balance){toast('موجودی آزمایشی کافی نیست');return}state.balance-=v;log('<b>انتقال نمایشی '+fmt(v)+' ZRX</b> به '+to+' — فقط ثبت محلی');save();document.getElementById('value').value='';toast('انتقال محلی ثبت شد')}
+function resetAll(){if(!confirm('همه داده‌های آزمایشی این دستگاه پاک شود؟'))return;state={balance:0,blocks:0,history:[]};save();toast('داده‌ها بازنشانی شدند')}
+render();
+</script>
+</body></html>
