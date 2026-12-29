@@ -1,0 +1,16 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'app.zerix.rial'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'app.zerix.rial'
+        minSdk 23
+        targetSdk 28
+        versionCode 1
+        versionName '1.0.0'
+    }
+}
