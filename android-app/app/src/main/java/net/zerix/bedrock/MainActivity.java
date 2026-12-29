@@ -48,6 +48,7 @@ public class MainActivity extends Activity {
         getWindow().setStatusBarColor(BG);
         getWindow().setNavigationBarColor(BG);
         getWindow().getDecorView().setSystemUiVisibility(0);
+        scanGames(false); // scan installed Minecraft packages as soon as the app opens
         showHome();
     }
 
@@ -149,7 +150,7 @@ public class MainActivity extends Activity {
         hero.setBackground(shape(Color.rgb(30, 43, 35), GREEN, 18));
         hero.setPadding(dp(18),dp(20),dp(18),dp(18));
         hero.addView(text("YOUR GAME. YOUR ZERIX.",18,Color.WHITE,true));
-        TextView desc=text("Find installed Minecraft Bedrock games and open them directly.",13,MUTED,false);
+        TextView desc=text("Startup scan: "+games.size()+" supported Minecraft Bedrock 1.20+ app(s) found. Scan again or open a detected game.",13,MUTED,false);
         LinearLayout.LayoutParams dp1=new LinearLayout.LayoutParams(-1,-2); dp1.topMargin=dp(8);
         hero.addView(desc,dp1);
         Button scan=button("SCAN INSTALLED MINECRAFT",true,()->scanGames(true));
