@@ -19,3 +19,6 @@ This is a sideload/debug build. QUERY_ALL_PACKAGES is used so the scanner can di
 
 ## Scope
 HUD switches and graphics settings are saved as local preferences. They do not inject overlays into Minecraft or alter Bedrock rendering. Live CPS/FPS/Ping, real in-game brightness control, and motion blur require game-side integration not provided by a standalone launcher.
+
+
+CI note: Android SDK is provisioned from the GitHub-hosted runner image and platform 35 is installed by the workflow.
