@@ -35,3 +35,8 @@ These limitations are shown in the interface rather than presenting fake live fe
 ## Build and verification
 
 A push to `main` runs GitHub Actions. The workflow validates JSON and UI references, renders the SVG textures to PNG, packages the Resource Pack as a `.mcpack`, and uploads it as an artifact. CI does not launch Minecraft, so the final UI still needs in-game verification on the target Bedrock version.
+
+
+## Android companion app
+
+The native Android launcher source is in `android-app/`. It scans installed Minecraft packages and can launch detected Bedrock installations (1.20+). Build artifacts are produced by the `ZERIX Android APK` GitHub Actions workflow when the workflow is enabled and a run succeeds. The APK is a companion launcher; it does not inject live HUD elements into the game.
