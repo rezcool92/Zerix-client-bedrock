@@ -1,0 +1,39 @@
+name: Build ZERIX Keyboard Sounds
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "KeyboardSounds/**"
+      - ".github/workflows/build-keyboard-sounds.yml"
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate pack files
+        run: |
+          test -f KeyboardSounds/manifest.json
+          test -f KeyboardSounds/sound_definitions.json
+          test -f KeyboardSounds/sounds.json
+          python - <<'PY'
+          import json, pathlib, wave
+          root=pathlib.Path("KeyboardSounds")
+          for f in ["manifest.json","sound_definitions.json","sounds.json"]:
+              json.loads((root/f).read_text())
+          wavs=list((root/"sounds/zerix").glob("*.wav"))
+          assert len(wavs) >= 8, f"Expected 8 WAV files, got {len(wavs)}"
+          for f in wavs:
+              with wave.open(str(f),"rb") as w:
+                  assert w.getnchannels()==1 and w.getframerate()==22050
+          print(f"Validated {len(wavs)} WAV files")
+          PY
+      - name: Create MCpack
+        run: |
+          cd KeyboardSounds
+          zip -r ../ZERIX_KEYBOARD_SOUNDS_1.0.1.mcpack .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZERIX_KEYBOARD_SOUNDS_1.0.1
+          path: ZERIX_KEYBOARD_SOUNDS_1.0.1.mcpack
+          if-no-files-found: error
+          retention-days: 30
