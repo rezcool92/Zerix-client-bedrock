@@ -1,0 +1,77 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "zerix.key_tap": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/zerix/key_tap",
+          "volume": 0.85
+        }
+      ]
+    },
+    "zerix.key_soft": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/zerix/key_soft",
+          "volume": 0.72
+        }
+      ]
+    },
+    "zerix.key_heavy": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/zerix/key_heavy",
+          "volume": 0.9
+        }
+      ]
+    },
+    "zerix.key_double": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/zerix/key_double",
+          "volume": 0.88
+        }
+      ]
+    },
+    "zerix.key_light": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/zerix/key_light",
+          "volume": 0.72
+        }
+      ]
+    },
+    "zerix.key_space": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/zerix/key_space",
+          "volume": 0.9
+        }
+      ]
+    },
+    "zerix.damage_mouse": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/zerix/mouse_click",
+          "volume": 1
+        }
+      ]
+    },
+    "zerix.critical_mouse": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/zerix/mouse_double",
+          "volume": 1
+        }
+      ]
+    }
+  }
+}

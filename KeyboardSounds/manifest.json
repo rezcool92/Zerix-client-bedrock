@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "§cZERIX §aKEYBOARD SOUNDS",
+    "description": "Mechanical keyboard and mouse-click sound replacement pack",
+    "uuid": "d54a8c0f-93c0-4b79-a3ab-ff26dfe7a901",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      20,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a88b92f4-4e16-46e7-9e7a-57d5f6b71c02",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ]
+}

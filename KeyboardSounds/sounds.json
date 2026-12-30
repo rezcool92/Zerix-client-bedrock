@@ -1,0 +1,156 @@
+{
+  "block_sounds": {
+    "stone": {
+      "volume": 0.9,
+      "pitch": 1,
+      "events": {
+        "break": "zerix.key_heavy",
+        "hit": "zerix.key_tap",
+        "place": "zerix.key_double"
+      }
+    },
+    "wood": {
+      "volume": 0.85,
+      "pitch": 1,
+      "events": {
+        "break": "zerix.key_tap",
+        "hit": "zerix.key_soft",
+        "place": "zerix.key_double"
+      }
+    },
+    "gravel": {
+      "volume": 0.8,
+      "pitch": 1,
+      "events": {
+        "break": "zerix.key_light",
+        "hit": "zerix.key_soft",
+        "place": "zerix.key_tap"
+      }
+    },
+    "grass": {
+      "volume": 0.8,
+      "pitch": 1,
+      "events": {
+        "break": "zerix.key_light",
+        "hit": "zerix.key_soft",
+        "place": "zerix.key_tap"
+      }
+    },
+    "metal": {
+      "volume": 0.9,
+      "pitch": 1,
+      "events": {
+        "break": "zerix.key_heavy",
+        "hit": "zerix.key_double",
+        "place": "zerix.key_heavy"
+      }
+    },
+    "glass": {
+      "volume": 0.8,
+      "pitch": 1,
+      "events": {
+        "break": "zerix.key_light",
+        "hit": "zerix.key_tap",
+        "place": "zerix.key_soft"
+      }
+    },
+    "cloth": {
+      "volume": 0.75,
+      "pitch": 1,
+      "events": {
+        "break": "zerix.key_soft",
+        "hit": "zerix.key_soft",
+        "place": "zerix.key_tap"
+      }
+    },
+    "sand": {
+      "volume": 0.8,
+      "pitch": 1,
+      "events": {
+        "break": "zerix.key_light",
+        "hit": "zerix.key_soft",
+        "place": "zerix.key_tap"
+      }
+    },
+    "snow": {
+      "volume": 0.8,
+      "pitch": 1,
+      "events": {
+        "break": "zerix.key_light",
+        "hit": "zerix.key_soft",
+        "place": "zerix.key_tap"
+      }
+    },
+    "ladder": {
+      "volume": 0.8,
+      "pitch": 1,
+      "events": {
+        "break": "zerix.key_tap",
+        "hit": "zerix.key_soft",
+        "place": "zerix.key_double"
+      }
+    },
+    "anvil": {
+      "volume": 0.95,
+      "pitch": 1,
+      "events": {
+        "break": "zerix.key_heavy",
+        "hit": "zerix.key_double",
+        "place": "zerix.key_heavy"
+      }
+    },
+    "slime": {
+      "volume": 0.85,
+      "pitch": 1,
+      "events": {
+        "break": "zerix.key_space",
+        "hit": "zerix.key_soft",
+        "place": "zerix.key_space"
+      }
+    }
+  },
+  "interactive_sounds": {
+    "block_sounds": {
+      "stone": {
+        "volume": 0.8,
+        "pitch": 1,
+        "events": {
+          "step": "zerix.key_tap",
+          "fall": "zerix.key_heavy",
+          "jump": "zerix.key_light",
+          "land": "zerix.key_double"
+        }
+      },
+      "wood": {
+        "volume": 0.8,
+        "pitch": 1,
+        "events": {
+          "step": "zerix.key_soft",
+          "fall": "zerix.key_heavy",
+          "jump": "zerix.key_light",
+          "land": "zerix.key_double"
+        }
+      }
+    }
+  },
+  "individual_event_sounds": {
+    "events": {
+      "zerix.damage.mouse": {
+        "sound": "zerix.damage_mouse",
+        "volume": 1,
+        "pitch": [
+          0.98,
+          1.04
+        ]
+      },
+      "zerix.critical.mouse": {
+        "sound": "zerix.critical_mouse",
+        "volume": 1,
+        "pitch": [
+          0.98,
+          1.04
+        ]
+      }
+    }
+  }
+}
